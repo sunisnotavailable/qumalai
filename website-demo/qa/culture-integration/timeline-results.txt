@@ -1,0 +1,1 @@
+PASS clock mapping, pause inside all passages, blocked wrong-scene inputs, monotonic sequence, 12 asset paths, six gates and complete duration

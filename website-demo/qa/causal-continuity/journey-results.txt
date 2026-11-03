@@ -1,0 +1,24 @@
+PASS all six gates stop large frame jumps; wind ascent no longer waits
+PASS drawing follows pointer samples while story and nourishment stay still
+PASS release commits the exact visitor path before continuous eight-second carry
+PASS small clicks remain drawable and do not erase an earlier committed mark
+PASS cancelling a path and pausing remove only its draft; a committed mark survives
+PASS path sanitization bounds memory and geometry without accepting non-finite input
+PASS drawing, hoof and wake inputs cannot fire at the wrong scene
+PASS hoof response immediately pulses but rejects rapid duplicate input
+PASS unhurried hoof replies have no expiry or accuracy penalty; final reply settles before departure
+PASS hoof clock, pulse and final reply freeze during pause
+PASS hoof continue is a short audible/visible acknowledgement, not an instant jump
+PASS wake warmth accumulates on hold and is retained on release
+PASS wake cancellation and pause never erase warmth or advance the story
+PASS wake button fills smoothly from retained warmth and emits advance once
+PASS legacy pasture observation, companion tap and snowfall retain their handoff
+PASS rejected companion long drag stays at its gate; cancelled snow returns continuously
+PASS seek preserves committed mark while clearing any pending interaction and response
+PASS mode change releases every gate and preserves a valid in-progress water path
+PASS automatic viewing uses original fallback mark and reaches the same ending
+PASS replay clears visitor mark, drafts, responses, warmth and any pending carries
+PASS non-finite ticks, wrong-state inputs and duplicate releases cannot corrupt story
+PASS full manual journey retains one visitor mark and advances each scene exactly once
+
+22 checks passed.

@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-02",
+  "generator": "built-in image_gen",
+  "approvedStyle": "output/design-review-20261101-v2",
+  "scope": "desktop main story with local cultural assets; local only, no video",
+  "prompts": "assets/prompts/",
+  "assets": [
+    {
+      "file": "assets/cloud-bank.png",
+      "bytes": 1585627,
+      "sha256": "00992d1ff9099cefc74bd035e57c2726c11ccc049d6a10990587e23b4364a5d7"
+    },
+    {
+      "file": "assets/dew-garden.png",
+      "bytes": 2574570,
+      "sha256": "909eeea8667c166ed6cdf96d044491c977fec6a5c321d16cc6247d0897a60596"
+    },
+    {
+      "file": "assets/horse-rig.png",
+      "bytes": 1235489,
+      "sha256": "4039e23aecd9be763507a17195d24e7cd6fc26abcf243e26acf92552e3bc5ad5"
+    },
+    {
+      "file": "assets/offspring-atlas.png",
+      "bytes": 1072787,
+      "sha256": "9a9ff24392a4343aa4c34b5f930e85a8cc2575cbfa77d9f8ebaf1ecec57d2dcc"
+    },
+    {
+      "file": "assets/opening-cast.png",
+      "bytes": 865573,
+      "sha256": "daa5bb5699a63acac637c99cf9414125347088cbd101fdda307c599775b478f5"
+    },
+    {
+      "file": "assets/pasture-cast.png",
+      "bytes": 1639275,
+      "sha256": "5535f9e0615aa16284a84031922a49bde28bb01abffcee0de4248da05f3411e6"
+    },
+    {
+      "file": "assets/pasture-clean.png",
+      "bytes": 2530918,
+      "sha256": "a7f4db054cf1412bbe48c00ef10b4902f259f5455e38c38cc669859e689f831e"
+    },
+    {
+      "file": "assets/snow-maiden.png",
+      "bytes": 1954000,
+      "sha256": "cea1069990c54984d3d5efbc9de25ae48bed51900f0ce632a494b268f7ac17f7"
+    },
+    {
+      "file": "assets/snow-ridge.png",
+      "bytes": 1142444,
+      "sha256": "f7ea3ce3c385d3d05c1993d070cd03a84202aae225e0c3b3d10213ddc39b55e1"
+    },
+    {
+      "file": "assets/spring-leaf.png",
+      "bytes": 1495429,
+      "sha256": "c9df02e2ccdd736fcacaf3433d78f599f1b30b48c3d5639a36879e1bd185b10a"
+    },
+    {
+      "key": "river",
+      "file": "../assets-wave3-20261102/assets/yoguzonglie-basin.png",
+      "bytes": 2359348,
+      "sha256": "401685fe127222ad1b44ee9548f15e858fe6802fbf52e4bf3faf154e7562777d"
+    },
+    {
+      "key": "snowfield",
+      "file": "../assets-wave3-20261102/assets/yuzhu-landform.png",
+      "bytes": 1826611,
+      "sha256": "4b0a60b4cf9347cff22c483164f6af3e91a64493a9685dfcfcd3dd631bbb35be"
+    },
+    {
+      "key": "pastoralLife",
+      "file": "../assets-trial-20261102/assets/pasture-life.png",
+      "bytes": 2487728,
+      "sha256": "7fdd7631d65c00b0f556dbc7318fefe2819a9c8c63cd97d22f0bfed1e2871533"
+    },
+    {
+      "key": "bagClose",
+      "file": "../assets-trial-20261102/assets/wool-bag-closeup.png",
+      "bytes": 2397840,
+      "sha256": "e747ba927cb7d80920af182d00fedb2ac11a6cde721b89dbcaab2ee7daaf3330"
+    },
+    {
+      "key": "tentLife",
+      "file": "../assets-wave3-20261102/assets/tent-life.png",
+      "bytes": 2687020,
+      "sha256": "314ec588caa3c1188b821369360a24dcddb65e2ec834d3c06e492dec23354234"
+    },
+    {
+      "key": "feltUse",
+      "file": "../assets-wave3-20261102/assets/felt-pad-use.png",
+      "bytes": 2426349,
+      "sha256": "58b709e2e7dc78b3bb6e22c54e862a9ab189f0b96628d33c8ec8356833a89093"
+    },
+    {
+      "key": "raceGround",
+      "file": "../assets-wave2-20261102/assets/zagatang-clean.png",
+      "bytes": 2104403,
+      "sha256": "661b2a0da8ccac620db91aa3f9144c13dc00363cba39d1bde9f69f06b7fc5361"
+    },
+    {
+      "key": "groundRider",
+      "file": "../assets-wave2-20261102/assets/ground-rider.png",
+      "bytes": 1758148,
+      "sha256": "c5e266e243a936841d1589e18ad9502d2702a9ccf28294dc2d27f399383e3035"
+    },
+    {
+      "key": "hoofClose",
+      "file": "../assets-wave2-20261102/assets/hoof-closeup.png",
+      "bytes": 2120903,
+      "sha256": "7cba697fee056103947f4b02accdfc98f47bdb300a8f6ca9dd5b221f419beee2"
+    },
+    {
+      "key": "patrol",
+      "file": "../assets-wave2-20261102/assets/patrol-observer.png",
+      "bytes": 1160779,
+      "sha256": "9d41830bd24107491fd87523a4deca193beb32365bfb086ec46412c0f836f0e3"
+    },
+    {
+      "key": "successors",
+      "file": "../assets-wave2-20261102/assets/patrol-successors.png",
+      "bytes": 1674585,
+      "sha256": "752da8fbf98d00724b29f3c4d28b9ae3220ee83f3deebf8b08b6026ef0c128f6"
+    },
+    {
+      "key": "craft",
+      "file": "../assets-wave2-20261102/assets/craft-inheritance.png",
+      "bytes": 2317470,
+      "sha256": "5d559367a4cd6fd77c30af423af29cefc1a8c99a4285363239f3e17d93eef3a7"
+    }
+  ],
+  "generationThisRound": false,
+  "runtimeImageCount": 22,
+  "reviewOnly": [
+    "../assets-trial-20261102/assets/source-wetland.png",
+    "../assets-trial-20261102/assets/zagatang-memory.png",
+    "../assets-trial-20261102/assets/wool-props.png"
+  ]
+}

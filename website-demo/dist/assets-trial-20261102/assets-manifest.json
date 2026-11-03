@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-02",
+  "status": "nonvideo-concept-trial",
+  "generator": "built-in imagegen",
+  "generationCalls": 5,
+  "videoGenerated": false,
+  "mainStoryModified": false,
+  "assets": [
+    {
+      "file": "assets/pasture-life.png",
+      "width": 1672,
+      "height": 941,
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "bytes": 2487728,
+      "sha256": "7fdd7631d65c00b0f556dbc7318fefe2819a9c8c63cd97d22f0bfed1e2871533",
+      "prompt": "prompts/pasture.txt",
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-6b3bb06a-6c98-42b9-bc27-2829688ff75c.png"
+    },
+    {
+      "file": "assets/wool-bag-closeup.png",
+      "width": 1672,
+      "height": 941,
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "bytes": 2397840,
+      "sha256": "e747ba927cb7d80920af182d00fedb2ac11a6cde721b89dbcaab2ee7daaf3330",
+      "prompt": "prompts/closeup.txt",
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-3600d40e-a76f-4e62-a4e8-38a563a4bcbb.png"
+    },
+    {
+      "file": "assets/source-wetland.png",
+      "width": 1672,
+      "height": 941,
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "bytes": 2374490,
+      "sha256": "0ad7eceb5e0b7f568ce90d1817af50e41b25cf6d0198c1babe154b3ec59a5a76",
+      "prompt": "prompts/source.txt",
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-0ec767eb-759c-4496-860f-d7a649106b93.png"
+    },
+    {
+      "file": "assets/zagatang-memory.png",
+      "width": 1672,
+      "height": 941,
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "bytes": 2203459,
+      "sha256": "7ed3643ee0b522fac7dfbd4346f2330bc264e985f304eeb3133e4aedc86dc824",
+      "prompt": "prompts/zagatang.txt",
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-4f0775e9-d7aa-4b6f-a92c-1e6d34cc38ee.png"
+    },
+    {
+      "file": "assets/wool-props.png",
+      "width": 1760,
+      "height": 893,
+      "bitDepth": 8,
+      "colorType": 6,
+      "hasAlpha": true,
+      "bytes": 1381671,
+      "sha256": "7b6eefc8e1c32a4e5278e53be8fb1c2a41409e061088663a60deed4ed7e6ab3c",
+      "prompt": "prompts/props.txt",
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-cbc5f64b-7c77-4d0d-a2bf-9245b6a32c30.png"
+    }
+  ]
+}

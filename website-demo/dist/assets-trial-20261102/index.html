@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄河从这里出发 · 非视频素材试验</title>
+<link rel="stylesheet" href="trial.css">
+<body>
+<header><div><p class="eyebrow">黄河从这里出发 · 素材试验 01</p><h1>把地方生活带进画面</h1></div><a href="../assets-wave2-20261102/">查看第二批图片 ↗</a><a href="../pasture-cloud/">返回原故事 ↗</a></header>
+<main>
+  <nav aria-label="试验场景">
+    <button type="button" data-scene="pasture" aria-pressed="true">01 牧野生活</button>
+    <button type="button" data-scene="closeup" aria-pressed="false">02 毛袋近景</button>
+    <button type="button" data-scene="source" aria-pressed="false">03 河源草甸</button>
+    <button type="button" data-scene="zagatang" aria-pressed="false">04 扎加滩意象</button>
+  </nav>
+  <section class="stage" id="stage" aria-label="牧野生活场景">
+    <div id="camera" class="camera">
+      <img id="scene" src="assets/pasture-life.png" alt="蓝白绘本风牧区：织物帐篷、牧人和牛羊，前景有水面与石头" fetchpriority="high" draggable="false">
+      <div id="props" class="props">
+        <div class="pad" aria-hidden="true"></div>
+        <button type="button" class="bag" id="bag" aria-label="靠近毛袋，看看织物与手"><span>靠近看看</span></button>
+      </div>
+    </div>
+    <div class="veil" id="veil"></div>
+    <p class="scene-tag" id="sceneTag">曲麻莱 · 牧区生活</p>
+    <p class="caption" id="caption">草场、牛羊与毛织，连着牧家的生活。</p>
+    <p class="loading" id="loading" role="status">正在展开画面…</p>
+  </section>
+  <div class="controls">
+    <button type="button" id="detail">靠近毛袋</button>
+    <button type="button" id="motion" aria-pressed="false">开始缓慢推近</button>
+    <label class="layer-switch"><input id="layers" type="checkbox" checked> 显示独立道具</label>
+    <span class="hint" id="hint">轻轻移动鼠标观察；点毛袋进入近景。</span>
+  </div>
+  <p class="note">本页仅使用图片、透明图层和网页动效。器物、服饰与石台为美术试稿，地方细节仍需复核。</p>
+  <details><summary>查看透明道具与本轮范围</summary><div class="details-grid"><div class="alpha-preview"><img src="assets/wool-props.png" alt="透明背景上的毛袋与折叠毡垫"></div><div><h2>画面与物件分开</h2><p>毛袋与毡垫使用同一透明图集，分别放进牧野场景。关闭“显示独立道具”，可以看见底图；近景沿用同一只毛袋。</p><p>这是独立的桌面素材试验，尚未替换原故事，也未接入视频。纹样为原创设计；地景为地方主题意象，不是实地复原。</p><a href="README.md">素材、提示词与复核记录 ↗</a></div></div></details>
+</main>
+<script type="module" src="trial.js"></script>
+</body></html>

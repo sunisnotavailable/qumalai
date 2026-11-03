@@ -1,0 +1,108 @@
+{
+  "version": "V2 confirmed soft animated storybook visual style",
+  "date": "2026-11-01",
+  "tool": "built-in imagegen",
+  "status": "Overall V2 visual style confirmed by user on 2026-11-01; specific design production details, performance, shots and interactions remain open to refinement. Static concept art does not establish completion of 3D or animation.",
+  "primary_style_reference": "https://www.assemblyltd.com/work/oat-the-goat",
+  "reference_use": "Observed official slope and animal scene stills; downloaded one character-scene reference for internal style generation only. Reference artwork is not redistributed in this review package. Our own original cast and setting are retained.",
+  "assets": [
+    {
+      "file": "images/01-five-ip.png",
+      "comparison": "comparison-v1/01-five-ip.png",
+      "source": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-4d983fd7-5aa1-4f94-ba86-c4b85662c9a9.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "c56bcfb1b29a575ab9c4fecd1bc053159d53d409a3b0f2a54285ef55aeda05c1",
+      "prompts": [
+        "prompts/01-five-ip.txt"
+      ]
+    },
+    {
+      "file": "images/02-dew-keyframe.png",
+      "comparison": "comparison-v1/02-dew-keyframe.png",
+      "source": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-47104507-8f4c-48b7-8618-bfef7d723233.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "47e45269d1c6a51be0e1543a3bed06249f4553e84029b5e444d4b94c5d69b992",
+      "prompts": [
+        "prompts/02-dew-keyframe.txt"
+      ]
+    },
+    {
+      "file": "images/03-pasture-keyframe.png",
+      "comparison": "comparison-v1/03-pasture-keyframe.png",
+      "source": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-b7ed1ee3-c821-4b68-85ab-51f4841372e4.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "d21aa8c9056695a85263e678421d590cc56455eafea8d8c289d71fd46fb45574",
+      "prompts": [
+        "prompts/03-pasture-keyframe.txt"
+      ]
+    },
+    {
+      "file": "images/04-cloud-keyframe.png",
+      "comparison": "comparison-v1/04-cloud-keyframe.png",
+      "source": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-5b38861d-3f49-42a4-8321-38bb324ee4b7.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "29329278069d9dc4ebafdea82b005b9ee878bf0cdc91c3aeb1a69ab73ffd1b7e",
+      "prompts": [
+        "prompts/04-cloud-keyframe.txt"
+      ]
+    },
+    {
+      "file": "images/05-yuzhu-keyframe.png",
+      "comparison": "comparison-v1/05-yuzhu-keyframe.png",
+      "source": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-744f206a-c23a-49e0-ad1a-c4e0bf77d72b.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "3f23d4e86caaf82456dd2c31a6f9ae2f9eb2aecd04585d0e5460b842d0389524",
+      "prompts": [
+        "prompts/05-yuzhu-keyframe.txt"
+      ]
+    },
+    {
+      "file": "images/storyboard-01.png",
+      "comparison": "comparison-v1/storyboard-01.png",
+      "source": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-e2c40780-c65f-4084-aaa6-2a8d725afba3.png",
+      "dimensions": [
+        2048,
+        768
+      ],
+      "sha256": "7154a6ac1150b457cc02a11c4a544b06c9a87faa9ecde6cefca36d3d9bbecb11",
+      "prompts": [
+        "prompts/storyboard-01-redraw.txt",
+        "prompts/storyboard-01.txt"
+      ]
+    },
+    {
+      "file": "images/storyboard-02.png",
+      "comparison": "comparison-v1/storyboard-02.png",
+      "source": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-4a865ff9-f82a-4f43-9f9a-487dda48d15b.png",
+      "dimensions": [
+        2048,
+        768
+      ],
+      "sha256": "c224c7fc949652b79fe0092f0f77553ffe6c4fa73f80a52f09df5fdc30c4dccb",
+      "prompts": [
+        "prompts/storyboard-02.txt"
+      ]
+    }
+  ],
+  "style_confirmation": {
+    "date": "2026-11-01",
+    "scope": "Overall soft animated storybook visual style",
+    "user_statement": "好，这个视觉风格我是认可的。",
+    "production_boundary": "Specific design production details, performance, shots and interactions may be refined; 3D and dynamic production are not complete by virtue of style approval."
+  }
+}

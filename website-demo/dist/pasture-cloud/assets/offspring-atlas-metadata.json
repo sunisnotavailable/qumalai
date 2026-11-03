@@ -1,0 +1,34 @@
+{
+  "file": "offspring-atlas.png",
+  "generator": "built-in image_gen",
+  "dimensions": [2172, 724],
+  "mode": "RGBA",
+  "alphaMin": 0,
+  "alphaMax": 255,
+  "fullyTransparentFraction": 0.6482434653,
+  "coordinateConvention": "Original source pixels; bounds/frame are x,y,width,height; anchor coordinates are full-atlas x,y. Source file is unchanged.",
+  "parts": {
+    "firstAsleep": {
+      "frame": [210, 52, 480, 640],
+      "visibleBoundsAlpha96": [228, 92, 445, 584],
+      "faceCenter": [526, 363],
+      "riverMarkCenter": [463, 486],
+      "baseAnchor": [450, 676]
+    },
+    "firstAwake": {
+      "frame": [858, 52, 480, 640],
+      "visibleBoundsAlpha96": [876, 92, 443, 584],
+      "faceCenter": [1163, 354],
+      "riverMarkCenter": [1111, 486],
+      "baseAnchor": [1098, 676]
+    },
+    "laterGeneration": {
+      "frame": [1524, 52, 480, 640],
+      "visibleBoundsAlpha96": [1541, 72, 450, 604],
+      "faceCenter": [1838, 352],
+      "riverMarkCenter": [1776, 486],
+      "baseAnchor": [1764, 676]
+    }
+  },
+  "notes": "All three equal-size frames align the base at local y624 and body center near x240. Sleeping and awake first descendant preserve near-identical silhouette; later generation has one added small wave curl. Anchor coordinates are visual estimates. Generation and inheritance are project-original narrative expressions. No background, scene or code changes are included."
+}

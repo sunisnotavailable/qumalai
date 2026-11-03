@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-02",
+  "generator": "built-in imagegen",
+  "generationCalls": 8,
+  "selectedCount": 6,
+  "videoGenerated": false,
+  "mainStoryModified": false,
+  "generationRecords": [
+    {
+      "id": "patrol-observer",
+      "prompt": "prompts/patrol-observer.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/source-wetland.png"
+      ],
+      "transparentRequested": true,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-8681b6b5-9e8d-48fd-8e9e-1e7da801334d.png",
+      "selected": true,
+      "selectedFile": "assets/patrol-observer.png"
+    },
+    {
+      "id": "craft-inheritance",
+      "prompt": "prompts/craft-inheritance.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/wool-bag-closeup.png"
+      ],
+      "transparentRequested": false,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-74caa78b-7310-4553-a90b-6bc70b6f3e0e.png",
+      "selected": true,
+      "selectedFile": "assets/craft-inheritance.png"
+    },
+    {
+      "id": "ground-rider",
+      "prompt": "prompts/ground-rider.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/zagatang-memory.png"
+      ],
+      "transparentRequested": true,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-7958e5ef-c392-44df-a336-456f8f127bab.png",
+      "selected": false,
+      "selectedFile": null
+    },
+    {
+      "id": "zagatang-clean",
+      "prompt": "prompts/zagatang-clean.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/zagatang-memory.png"
+      ],
+      "transparentRequested": false,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-ef9abed5-13cc-46bd-b317-d0ee494f7bc4.png",
+      "selected": true,
+      "selectedFile": "assets/zagatang-clean.png"
+    },
+    {
+      "id": "patrol-successors",
+      "prompt": "prompts/patrol-successors.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-wave2-20261102/assets/patrol-observer.png",
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/source-wetland.png"
+      ],
+      "transparentRequested": true,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-04d2281f-c662-4a71-87b8-3a1ca63aabe2.png",
+      "selected": true,
+      "selectedFile": "assets/patrol-successors.png"
+    },
+    {
+      "id": "hoof-closeup",
+      "prompt": "prompts/hoof-closeup.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-wave2-20261102/process/ground-rider-halo.png",
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/zagatang-memory.png"
+      ],
+      "transparentRequested": false,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-ecfc62e5-6aa6-4d9b-98a6-6fecf82291a7.png",
+      "selected": true,
+      "selectedFile": "assets/hoof-closeup.png"
+    },
+    {
+      "id": "ground-rider-clean",
+      "prompt": "prompts/ground-rider-clean.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-wave2-20261102/process/ground-rider-halo.png"
+      ],
+      "transparentRequested": true,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-adabd109-d4d6-4889-928d-57846db4c44d.png",
+      "selected": false,
+      "selectedFile": null
+    },
+    {
+      "id": "ground-rider-v3",
+      "prompt": "prompts/ground-rider-v3.txt",
+      "references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/zagatang-memory.png",
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-wave2-20261102/assets/patrol-observer.png"
+      ],
+      "transparentRequested": true,
+      "originalOutput": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-92592c42-8d9d-4562-beca-b7fa81ac90dd.png",
+      "selected": true,
+      "selectedFile": "assets/ground-rider.png"
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/craft-inheritance.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2317470,
+      "sha256": "5d559367a4cd6fd77c30af423af29cefc1a8c99a4285363239f3e17d93eef3a7",
+      "hasAlpha": false
+    },
+    {
+      "file": "assets/ground-rider.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1758148,
+      "sha256": "c5e266e243a936841d1589e18ad9502d2702a9ccf28294dc2d27f399383e3035",
+      "hasAlpha": true,
+      "alpha": {
+        "transparent": 1043591,
+        "opaque": 0,
+        "partial": 529273,
+        "transparentRatio": 0.6635,
+        "opaqueRatio": 0.0
+      }
+    },
+    {
+      "file": "assets/hoof-closeup.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2120903,
+      "sha256": "7cba697fee056103947f4b02accdfc98f47bdb300a8f6ca9dd5b221f419beee2",
+      "hasAlpha": false
+    },
+    {
+      "file": "assets/patrol-observer.png",
+      "width": 1199,
+      "height": 1312,
+      "bytes": 1160779,
+      "sha256": "9d41830bd24107491fd87523a4deca193beb32365bfb086ec46412c0f836f0e3",
+      "hasAlpha": true,
+      "alpha": {
+        "transparent": 978170,
+        "opaque": 416,
+        "partial": 594502,
+        "transparentRatio": 0.6218,
+        "opaqueRatio": 0.0003
+      }
+    },
+    {
+      "file": "assets/patrol-successors.png",
+      "width": 1402,
+      "height": 1122,
+      "bytes": 1674585,
+      "sha256": "752da8fbf98d00724b29f3c4d28b9ae3220ee83f3deebf8b08b6026ef0c128f6",
+      "hasAlpha": true,
+      "alpha": {
+        "transparent": 704014,
+        "opaque": 673,
+        "partial": 868357,
+        "transparentRatio": 0.4475,
+        "opaqueRatio": 0.0004
+      }
+    },
+    {
+      "file": "assets/zagatang-clean.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2104403,
+      "sha256": "661b2a0da8ccac620db91aa3f9144c13dc00363cba39d1bde9f69f06b7fc5361",
+      "hasAlpha": false
+    }
+  ]
+}

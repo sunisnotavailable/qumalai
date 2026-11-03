@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-02",
+  "generation_method": "built-in imagegen",
+  "asset_status": "static review draft; not integrated in main story",
+  "assets": [
+    {
+      "id": "yuzhu-landform",
+      "file": "assets/yuzhu-landform.png",
+      "prompt": "prompts/yuzhu-landform.txt",
+      "source_original": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-0f11edbe-95e9-4232-bb07-14a0627da29b.png",
+      "input_references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/pasture-cloud/assets/yuzhu-snowfield.png"
+      ],
+      "width": 1672,
+      "height": 941,
+      "color_mode": "RGB",
+      "alpha": false,
+      "bytes": 1826611,
+      "sha256": "4b0a60b4cf9347cff22c483164f6af3e91a64493a9685dfcfcd3dd631bbb35be"
+    },
+    {
+      "id": "yoguzonglie-basin",
+      "file": "assets/yoguzonglie-basin.png",
+      "prompt": "prompts/yoguzonglie-basin.txt",
+      "source_original": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-437dc52b-1590-4a1c-be93-39e94127f079.png",
+      "input_references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/source-wetland.png"
+      ],
+      "width": 1672,
+      "height": 941,
+      "color_mode": "RGB",
+      "alpha": false,
+      "bytes": 2359348,
+      "sha256": "401685fe127222ad1b44ee9548f15e858fe6802fbf52e4bf3faf154e7562777d"
+    },
+    {
+      "id": "felt-pad-use",
+      "file": "assets/felt-pad-use.png",
+      "prompt": "prompts/felt-pad-use.txt",
+      "source_original": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-96152d66-8c90-4484-9e84-eadfa10a7a65.png",
+      "input_references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-wave2-20261102/assets/ground-rider.png",
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/wool-props.png",
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/pasture-life.png"
+      ],
+      "width": 1672,
+      "height": 941,
+      "color_mode": "RGB",
+      "alpha": false,
+      "bytes": 2426349,
+      "sha256": "58b709e2e7dc78b3bb6e22c54e862a9ab189f0b96628d33c8ec8356833a89093"
+    },
+    {
+      "id": "tent-life",
+      "file": "assets/tent-life.png",
+      "prompt": "prompts/tent-life.txt",
+      "source_original": "/Users/a1/.codex/generated_images/01a0a979-769d-7582-a599-77d6aa32b05c/exec-165f8768-6806-46b5-9592-6cb9adf63203.png",
+      "input_references": [
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/pasture-life.png",
+        "/Users/a1/Documents/ChatGPT/刘晴 曲麻莱/website-demo/dist/assets-trial-20261102/assets/wool-props.png"
+      ],
+      "width": 1672,
+      "height": 941,
+      "color_mode": "RGB",
+      "alpha": false,
+      "bytes": 2687020,
+      "sha256": "314ec588caa3c1188b821369360a24dcddb65e2ec834d3c06e492dec23354234"
+    }
+  ]
+}

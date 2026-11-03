@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黄河从这里出发 · 一滴水的愿望</title>
+  <meta name="description" content="从草叶上的一滴露珠出发，滋养、汇聚、升云、化雪，在代代相续中走向河源。曲麻莱文旅交互影像桌面版。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="从露珠初醒到源流不息的完整主线交互影像">
+  <canvas id="scene" tabindex="0" aria-label="蓝白绘本中的水、云雪与代代相续的水灵；观看字幕了解当前故事，画水路、按空格回应神驹、按住水纹唤醒后代；也可使用继续按钮参与。"></canvas>
+  <div class="edge-shade" aria-hidden="true"></div>
+  <header><a class="wordmark" href="../design-review-v2/" aria-label="返回视觉稿">黄河从这里出发<span>青海 · 曲麻莱</span></a><div id="toolbar" hidden><button id="sound" aria-pressed="true" title="声音">声音 开</button><button id="pause" aria-label="暂停">暂停</button><button id="restart" aria-label="从头重播">重播</button></div></header>
+  <section id="intro" aria-labelledby="title"><p class="eyebrow">青海 · 曲麻莱</p><h1 id="title">黄河从<br>这里出发。</h1><p class="intro-copy">从草叶上的一滴露珠开始。<br>走过河源、牧野与云雪，认识水滋养的生活。</p><div class="start-actions"><button id="start" class="primary" disabled>画面正在准备</button><button id="watch" class="text-button" disabled>静静观看 <span aria-hidden="true">↗</span></button></div><div class="chapter-shortcuts"><button id="culture-start" class="text-button snow-shortcut" disabled>走进牧野 <span aria-hidden="true">↗</span></button><button id="mountain-start" class="text-button snow-shortcut" disabled>看看玉珠峰 <span aria-hidden="true">↗</span></button><button id="pasture-start" class="text-button snow-shortcut" disabled>试试画水路 <span aria-hidden="true">↗</span></button><button id="snow-start" class="text-button snow-shortcut" disabled>听见马蹄 <span aria-hidden="true">↗</span></button><button id="finale-start" class="text-button snow-shortcut" disabled>唤醒水纹 <span aria-hidden="true">↗</span></button></div><p class="footnote">桌面体验 · 可随时暂停</p></section>
+  <p id="chapter" hidden></p><p id="location" hidden></p>
+  <div id="caption" role="status" aria-live="polite"></div>
+  <div id="gesture" hidden><div class="gesture-line" aria-hidden="true"><i></i></div><p id="gesture-label"></p><button id="continue">随水前行 <span aria-hidden="true">→</span></button><small id="keyboard-hint"></small></div>
+  <section id="pause-panel" hidden><p>在这里，停留一会儿。</p><button id="resume" class="primary">继续同行</button></section>
+  <section id="ending" hidden><p class="eyebrow">青海 · 曲麻莱</p><h2>黄河从这里出发</h2><p class="ending-poem">黄河之水天上来。<br>一滴水的愿望，生生不息。</p><p class="local-memories">河源 · 牧野 · 赛马 · 雪山</p><button id="again" class="primary">再走一次 <span aria-hidden="true">↺</span></button><button id="finale-again" class="text-button">再看春回</button><button id="snow-again" class="text-button" hidden>再看雪山</button><a href="../design-review-v2/">查看故事与视觉稿</a></section>
+  <div id="progress" hidden aria-hidden="true"><i></i></div>
+  <p id="error" role="alert" hidden>画面暂时没有加载完成，请刷新重试。</p>
+</main>
+<script src="onetake-motion.js"></script><script type="module" src="scene.js"></script>
+</body></html>

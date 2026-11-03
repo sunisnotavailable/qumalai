@@ -1,0 +1,39 @@
+{
+  "file": "opening-cast.png",
+  "generator": "built-in image_gen",
+  "dimensions": [2172, 724],
+  "mode": "RGBA",
+  "alphaMin": 0,
+  "alphaMax": 255,
+  "fullyTransparentFraction": 0.7289339204,
+  "coordinateConvention": "Source pixels: frame/bounds x,y,width,height; anchors full-atlas x,y. The generated source file is unedited.",
+  "parts": {
+    "xiaomaquAsleep": {
+      "frame": [63, 82, 470, 594],
+      "visibleBoundsAlpha96": [81, 102, 435, 555],
+      "bottomAnchor": [298, 657],
+      "bottomAnchorLocal": [235, 575],
+      "faceCenter": [346, 391]
+    },
+    "xiaomaquAwake": {
+      "frame": [624, 80, 470, 594],
+      "visibleBoundsAlpha96": [642, 100, 435, 555],
+      "bottomAnchor": [859, 655],
+      "bottomAnchorLocal": [235, 575],
+      "faceCenter": [905, 379]
+    },
+    "sproutClosed": {
+      "frame": [1178, 280, 480, 390],
+      "visibleBoundsAlpha96": [1209, 338, 377, 315],
+      "bottomAnchor": [1419, 653],
+      "bottomAnchorLocal": [241, 373]
+    },
+    "sproutOpen": {
+      "frame": [1648, 280, 480, 390],
+      "visibleBoundsAlpha96": [1664, 298, 456, 355],
+      "bottomAnchor": [1884, 653],
+      "bottomAnchorLocal": [236, 373]
+    }
+  },
+  "notes": "Original single-curl Xiaomaqu, not double-curl descendant. Sleeping and awake waterdrops have matching 435x555 visible silhouettes and same-size frames, with a 2px source vertical offset compensated in frame origins. Painterly color/river-mark details have small generation variation; align by bottomAnchor and use a brief wake crossfade. Sprout frames preserve root base while leaf spread changes; anchor local x differs by 5px and should be compensated in rendering. No background or ground shadow."
+}
