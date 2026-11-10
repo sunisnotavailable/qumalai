@@ -1,5 +1,15 @@
 # 当前桌面 Demo 的自动构建与发布
 
+## 在线体验（2026 年 11 月 10 日）
+
+- 正式网址：[黄河从这里出发](https://qumalai-river-story.netlify.app/)，访客无需登录，建议用电脑体验。
+- GitHub 源仓库保持私有；Netlify 连接 `sunisnotavailable/qumalai` 的 `main`，推送后自动构建和发布。
+- 正式站点为 Public，Deploy Preview 保持 Private。只有下述 `publish/` 目录对外提供。
+- [Netlify 项目](https://app.netlify.com/projects/qumalai-river-story/overview)。首次上线的源代码提交为 `096b01effc4427721125240fc6de974a4a0574c1`。
+- 已检查匿名访问、43 个发布文件的大小与 SHA-256，并实际操作牧野发现、马蹄回应和落雪衔接。桌面版尚未做手机适配；图片首次加载需要等待网络下载。
+
+## 发布范围
+
 本项目使用仓库根目录的 `netlify.toml`。每次向 Netlify 关联分支提交源码后，Netlify 以 Node 22 自动运行构建和校验，再发布 `output/netlify-publish/publish/`。当前构建生成 43 个发布文件：41 个运行文件（含 23 张图片）、根入口和 onetake 授权文件。调研、PPT、QA、历史版本和本清单均不在公开目录内。
 
 ## 重新构建
@@ -39,4 +49,4 @@ node output/netlify-publish/build-publish.mjs --source-root /absolute/path/to/qu
 
 根网址自动进入 `pasture-cloud/`，并保留 `?scene=pasturelens`、`?scene=hoofreply`、`?scene=snowfall` 等参数。源网页中的两处视觉稿链接仅在发布副本里改为回到故事开场。
 
-这是桌面版；本包不声称已完成移动端适配或公网访问验收。
+这是桌面版，尚未做移动端适配。公网验收记录见同目录 `live-verification.json`：43 个发布文件全部通过大小和 SHA-256 校验，4 个非公开路径均返回 404。浏览器已实测牧野发现、马蹄回应、拖动落雪与后续衔接；Safari 已确认首页素材加载与入口就绪，未将这些抽查等同于全片重新走查。
