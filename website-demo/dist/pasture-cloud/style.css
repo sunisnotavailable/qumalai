@@ -51,12 +51,15 @@ header{position:absolute;top:30px;left:38px;right:38px;display:flex;align-items:
 #gesture button{background:rgba(245,249,244,.82);border:1px solid rgba(91,130,155,.22);padding:9px 17px;min-height:38px;border-radius:22px;font-size:11px;letter-spacing:.08em;box-shadow:none}
 #gesture small{font-size:10px;line-height:1.7;letter-spacing:0;color:#3e607b;margin-top:7px}
 #stage[data-waiting] #scene{cursor:default}
-#stage[data-waiting="pasture"] #scene{cursor:grab}
+#stage[data-waiting="pasture"] #scene{cursor:crosshair}
 #stage[data-hot="true"] #scene{cursor:pointer}
 #stage[data-hot="true"][data-waiting="nourish"] #scene{cursor:crosshair}
 #stage[data-hot="true"][data-waiting="snow"] #scene{cursor:grab}
 #stage[data-contact="true"] #scene{cursor:grabbing}
 #stage[data-review] #scene-hint{display:none}
-#stage[data-waiting="snow"] #caption{top:19%;bottom:auto;left:17%;right:17%}
+#stage[data-snow-wish="true"] #caption{top:19%;bottom:auto;left:17%;right:17%}
+#stage[data-waiting="snow"][data-contact="true"] #scene{cursor:grabbing}
 #stage[data-waiting="pasture"] #caption{top:22%;bottom:auto}
 @media(prefers-reduced-motion:reduce){#scene-hint{transition:none}}
+
+#lens-progress{position:absolute;top:114px;left:38px;margin:0;padding:4px 11px;border:1px solid rgba(80,116,128,.22);border-radius:14px;background:rgba(244,246,230,.82);color:#305565;font-size:12px;letter-spacing:.07em;pointer-events:none;font-variant-numeric:tabular-nums}

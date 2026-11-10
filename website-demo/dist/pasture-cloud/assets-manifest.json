@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-02",
+  "date": "2026-11-03",
   "generator": "built-in image_gen",
   "approvedStyle": "output/design-review-20261101-v2",
   "scope": "desktop main story with local cultural assets; local only, no video",
@@ -126,10 +126,16 @@
       "file": "../assets-wave2-20261102/assets/craft-inheritance.png",
       "bytes": 2317470,
       "sha256": "5d559367a4cd6fd77c30af423af29cefc1a8c99a4285363239f3e17d93eef3a7"
+    },
+    {
+      "file": "assets/sheep-grazing.jpg",
+      "bytes": 319058,
+      "sha256": "30bc060bc855af24452c52e1c8276beb97fc20686d51e3c3b8ffe850bc0a5f5c",
+      "source": "output/角色短片参考图/03_扎什加羊_溪边低头.png"
     }
   ],
   "generationThisRound": false,
-  "runtimeImageCount": 22,
+  "runtimeImageCount": 23,
   "reviewOnly": [
     "../assets-trial-20261102/assets/source-wetland.png",
     "../assets-trial-20261102/assets/zagatang-memory.png",

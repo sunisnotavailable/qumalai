@@ -81,7 +81,7 @@ export function cultureText(time) {
     chapter: '相续 · 生活与守护', place: passage.elapsed < 8 ? '一双手，教会另一双手' : '约古宗列 · 守护的延续',
     caption: passage.elapsed < 8 ? '手中的经验，也传给了下一代。' : '水滋养这里的生活。人们，也一代代守着水的源头。',
   };
-  if (b >= 90 && b < 110) return { place: '曲麻莱 · 牧区生活',
+  if (b >= 90 && b < 110) return { chapter: '曲麻莱 · 牧区生活',
     caption: b < 98 ? '水沿草根流过，草场渐渐丰茂。' : b < 104 ? '草场养育牛羊。' : '小玛曲望向岸边，羊毛在牧人的手中相连。' };
   if (b >= 110 && b < 114) return { caption: '马蹄的回声，随风升起。' };
   if (b >= 149 && b < 159) return { place: '玉珠峰', chapter: '玉珠峰 · 云后见山' };

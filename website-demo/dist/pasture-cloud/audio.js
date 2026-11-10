@@ -1,5 +1,6 @@
 // Original procedural ambience for the complete desktop story.
 // No media requests, microphone access, narration or licensed recordings.
+import { GREETING, hoofScore } from './hoof-exchange.js';
 import { HOOF_CLOSE_START } from './culture-timeline.js';
 
 const FIELD_HOOF_ECHOES = [
@@ -169,35 +170,24 @@ export class StoryAudio {
   }
 
   _updateHoof(state, { rewind, jump, previous }) {
-    const active = state.waiting === 'hoof';
-    const clock = Math.max(0, finite(state.hoofClock, 0));
-    const responses = Math.max(0, Math.floor(finite(state.hoofResponses, 0)));
-    const settling = Boolean(state.hoofSettling);
+    if (state.time < 127 || state.time > 139 || (state.waiting && state.waiting !== 'hoof')
+      || (!state.mode && state.waiting !== 'hoof')) {
+      this._hoofTracker = null;
+      return;
+    }
+    const {clock,taps,echoes} = hoofScore(state,state.time);
+    const heard = beats => beats.filter(at => at <= clock).length;
+    const current = {clock, greeting:heard(GREETING), water:heard(taps), echo:heard(echoes)};
     const prior = this._hoofTracker;
-    // Always consume the visual clock, including silent frames. Re-entering a
-    // chapter, resuming or unlocking audio cannot replay an accumulated pattern.
-    this._hoofTracker = { active, clock, responses, settling };
-    if (!active || !prior?.active || previous === null || rewind || jump
-      || clock < prior.clock || clock - prior.clock > 0.8 || responses < prior.responses
-      || this._skipNextCues || Boolean(state.paused) || !this._canPlay()) return;
+    this._hoofTracker = current;
+    if (!prior || previous === null || rewind || jump || clock < prior.clock || clock-prior.clock > .8
+      || this._skipNextCues || state.paused || !this._canPlay()) return;
+    try {
+      if (current.greeting === prior.greeting+1) this._cue({kind:'wood',pan:.3,level:.62},11+current.greeting);
+      if (current.water === prior.water+1) this._cue({kind:'water',pan:-.25,level:.72},14);
+      if (current.echo === prior.echo+1) this._cue({kind:'wood',pan:.3,level:.72},12+(current.echo-1)%2);
+    } catch { /* Painted ripples still carry the phrase when audio is interrupted. */ }
 
-    const answer = responses === prior.responses + 1
-      || (settling && !prior.settling && responses === prior.responses);
-    if (answer) {
-      try { this._cue({ kind: 'water', pan: -0.13, level: 0.58 }, 14); }
-      catch { /* a sound cannot interrupt the scene's response */ }
-    }
-    if (settling) return;
-    // These offsets match the two hoof pulses in the painted horse. The pauses
-    // between pairs leave space for an answer; there is no timing score.
-    const cycle = 4.6;
-    for (const [index, offset] of [[0, 0.5], [1, 1.35]]) {
-      const beat = Math.floor((clock - offset) / cycle) * cycle + offset;
-      if (beat >= 0 && beat > prior.clock && beat <= clock) {
-        try { this._cue({ kind: 'wood', pan: 0.25, level: 0.58 }, 12 + index); }
-        catch { /* keep the visual call available without sound */ }
-      }
-    }
   }
 
   _canPlay() {

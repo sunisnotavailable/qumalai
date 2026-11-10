@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { echoAt } from '../../dist/pasture-cloud/hoof-exchange.js';
 import { StoryAudio } from '../../dist/pasture-cloud/audio.js';
 import { StoryAudio as PriorAudio } from '../../dist/pasture-cloud-v3-finale/audio.js';
 
@@ -13,13 +14,12 @@ const harness = () => {
   audio._cue = (cue, index) => audio.played.push({ cue, index });
   return audio;
 };
-const state = (clock = 0, responses = 0, overrides = {}) => ({
-  time: 130, waiting: 'hoof', hoofClock: clock, hoofResponses: responses,
-  hoofSettling: false, paused: false, ...overrides,
+const state = (clock = 0, taps = [], overrides = {}) => ({
+  time: 130, mode:'interactive', waiting:'hoof', hoofClock:clock, hoofTaps:taps, paused:false,...overrides,
 });
-const frames = (audio, from, to, responses = 0, overrides = {}) => {
-  for (let at = from; at < to - 1e-8; at += 1 / 60) audio.update(state(Math.min(at, to), responses, overrides));
-  audio.update(state(to, responses, overrides));
+const frames = (a, from, to, taps=[], overrides={}) => {
+  for(let i=from;i<to;i+=.05) a.update(state(i,taps,overrides));
+  a.update(state(to,taps,overrides));
 };
 
 check('ground hooves follow the close-up while base time is frozen; seeks and pauses do not replay echoes', () => {
@@ -35,88 +35,55 @@ check('ground hooves follow the close-up while base time is frozen; seeks and pa
   assert.ok(a.played.at(-1).cue.level < a.played.at(-2).cue.level);
 });
 
-check('horse calls align to two visual offsets in each 4.6-second cycle', () => {
-  const a = harness(); a.update(state()); a.update(state(.49)); assert.equal(calls(a).length, 0);
-  a.update(state(.5)); assert.deepEqual(calls(a).map(x => x.index), [12]);
-  a.update(state(.9)); a.update(state(1.34)); a.update(state(1.35));
-  assert.deepEqual(calls(a).map(x => x.index), [12, 13]);
-  frames(a, 1.36, 5.1); assert.deepEqual(calls(a).map(x => x.index), [12, 13, 12]);
-  frames(a, 5.11, 5.95); assert.deepEqual(calls(a).map(x => x.index), [12, 13, 12, 13]);
+check('one greeting at the end of the approach, then silence until the child taps', () => {
+  const a=harness();
+  for(let time=127;time<130;time+=.05) a.update(state(0,[],{time,waiting:null}));
+  frames(a,0,9);assert.deepEqual(calls(a).map(x=>x.index),[12,13]);
 });
 
-check('three visitor responses each sound once; unchanged updates never repeat them', () => {
-  const a = harness(); a.update(state(0));
-  a.update(state(.1, 1)); a.update(state(.2, 1)); a.update(state(.4, 2));
-  a.update(state(.7, 3, { hoofSettling: true }));
-  for (let i = 0; i < 20; i++) a.update(state(.7, 3, { hoofSettling: true }));
-  assert.deepEqual(calls(a).map(x => x.index), [14, 14, 14]);
+check('each water tap and each echoed hoof sounds once on its own frame, with the original spacing', () => {
+  for(const gaps of [[],[.21],[1.13],[.24,.83]]){
+    const a=harness(),taps=[.1]; a.update(state());
+    for(const gap of gaps)taps.push(taps.at(-1)+gap);
+    const heard=[];
+    for(let frame=0;frame<=600;frame++){
+      const t=frame/100, before=calls(a).length;
+      a.update(state(t,taps.filter(v=>v<=t)));
+      for(const hit of calls(a).slice(before))heard.push({t,index:hit.index});
+      a.update(state(t,taps.filter(v=>v<=t)));assert.equal(calls(a).length,heard.length);
+    }
+    assert.deepEqual(heard.map(b=>b.index),[...taps.map(()=>14),...taps.map((_,i)=>12+i%2)]);
+    taps.forEach((at,i)=>assert.ok(Math.abs(heard[taps.length+i].t-echoAt(taps,i))<.011));
+  }
 });
 
-check('continue acknowledgement sounds once without inventing a response count', () => {
-  const a = harness(); a.update(state(0)); a.update(state(.1, 0, { hoofSettling: true }));
-  frames(a, .1, .8, 0, { hoofSettling: true });
-  assert.deepEqual(calls(a).map(x => x.index), [14]);
+check('mute, pause and a suspended context never replay consumed taps or hoofbeats', () => {
+  for(const setting of ['muted','paused','suspended']){
+    const a=harness();a.update(state());
+    if(setting==='muted')a.setMuted(true);if(setting==='paused')a.setPaused(true);if(setting==='suspended')a.context.state='suspended';
+    frames(a,.1,1.8,[.1]);assert.equal(calls(a).length,0);
+    a.setMuted(false);a.setPaused(false);a.context.state='running';frames(a,1.8,2.1,[.1]);
+    assert.equal(calls(a).length,0);
+  }
 });
-
-check('settling silences further calls, including a beat crossed on the last response', () => {
-  const a = harness(); a.update(state(.3, 2)); a.update(state(.5, 3, { hoofSettling: true }));
-  frames(a, .6, 1.8, 3, { hoofSettling: true });
-  assert.deepEqual(calls(a).map(x => x.index), [14]);
-});
-
-check('mute consumes clock and responses; unmute never catches them up', () => {
-  const a = harness(); a.update(state()); a.setMuted(true); frames(a, .01, 1.5, 1);
-  assert.equal(calls(a).length, 0); a.setMuted(false); a.update(state(1.5, 1)); a.update(state(1.6, 1));
-  assert.equal(calls(a).length, 0); a.update(state(1.7, 2));
-  assert.deepEqual(calls(a).map(x => x.index), [14]);
-});
-
-check('pause and resume suppress previous calls while preserving next fresh response', () => {
-  const a = harness(); a.update(state(.3)); a.setPaused(true); a.update(state(.5, 1, { paused: true }));
-  a.setPaused(false); a.update(state(.5, 1)); a.update(state(.6, 2));
-  assert.deepEqual(calls(a).map(x => x.index), [14]);
-});
-
-check('raw paused state also suppresses cues if UI pause notification is delayed', () => {
-  const a = harness(); a.update(state(.3)); a.update(state(.5, 1, { paused: true }));
-  a.update(state(.6, 1)); assert.equal(calls(a).length, 0);
-});
-
-check('first entry, clock jumps and skipped multiple responses do not catch up', () => {
-  const a = harness(); a.update(state(12, 2)); assert.equal(calls(a).length, 0);
-  a.update(state(30, 3)); assert.equal(calls(a).length, 0);
-  a.update(state(30.1, 6)); assert.equal(calls(a).length, 0);
-});
-
-check('rewinding the waiting clock starts a fresh exchange without replaying the old one', () => {
-  const a = harness(); a.update(state(5, 2)); a.update(state(0, 0));
-  a.update(state(.5)); a.update(state(.6, 1));
-  assert.deepEqual(calls(a).map(x => x.index), [12, 14]);
-});
-
-check('seeking to another chapter or replaying resets the waiting-scene cursor', () => {
-  const a = harness(); a.update(state(.3)); a.update(state(.5));
-  a.update({ time: 240, waiting: 'wake' }); a.update({ time: 0, waiting: null });
-  a.update(state(0)); a.update(state(.5));
-  assert.deepEqual(calls(a).map(x => x.index), [12, 12]);
-});
-
-check('unavailable or suspended sound consumes calls without later playback', () => {
-  const a = harness(); a.context.state = 'suspended'; a.update(state()); a.update(state(.5, 1));
-  a.context.state = 'running'; a.update(state(.6, 1)); assert.equal(calls(a).length, 0);
-  a.update(state(.7, 2)); assert.deepEqual(calls(a).map(x => x.index), [14]);
+check('replay, seek and automatic viewing do not duplicate a past phrase', () => {
+  const a=harness();
+  for(let t=127;t<=136;t+=.04)a.update(state(0,[],{time:t,mode:'auto',waiting:null}));
+  assert.deepEqual(calls(a).map(x=>x.index),[12,13,14,14,12,13]);
+  a.update(state(0,[],{time:124}));a.update(state(0,[],{time:134,mode:'auto'}));
+  assert.equal(calls(a).length,6);
 });
 
 check('failed cue or interrupted mixer cannot throw through animation update', () => {
   const a = harness(); a._cue = () => { throw new Error('interrupted source'); };
   a._mix = () => { throw new Error('interrupted AudioParam'); };
-  assert.doesNotThrow(() => { a.update(state()); a.update(state(.5, 1)); a.setMuted(true); a.setPaused(true); });
+  assert.doesNotThrow(() => { a.update(state()); a.update(state(.5, [.5])); a.setMuted(true); a.setPaused(true); });
 });
 
 check('unrelated scenes, ended and disposed audio do not emit interaction cues', () => {
-  const a = harness(); a.update(state()); a.update(state(.5, 1, { waiting: 'wake' }));
-  a.update(state(.6, 1)); a.update(state(.7, 2, { ended: true }));
-  a._disposed = true; a.update(state(.8, 3)); assert.equal(calls(a).length, 0);
+  const a = harness(); a.update(state()); a.update(state(.5, [.5], { waiting: 'wake' }));
+  a.update(state(.6, [.5])); a.update(state(.7, [.5,.7], { ended: true }));
+  a._disposed = true; a.update(state(.8, [.5,.7,.8])); assert.equal(calls(a).length, 0);
 });
 
 const param = () => ({ value: 0, cancelAndHoldAtTime() {}, cancelScheduledValues() {}, setValueAtTime() {}, linearRampToValueAtTime() {}, setTargetAtTime() {} });

@@ -8,11 +8,12 @@
 </head>
 <body>
 <main id="stage" aria-label="从露珠初醒到源流不息的完整主线交互影像">
-  <canvas id="scene" tabindex="0" aria-label="蓝白绘本中的水、云雪与代代相续的水灵；观看字幕了解当前故事，画水路、按空格回应神驹、按住水纹唤醒后代；也可使用继续按钮参与。"></canvas>
+  <canvas id="scene" tabindex="0" aria-label="蓝白绘本中的水、云雪与代代相续的水灵。画水路，按空格回应神驹，把小玛曲送向雪坡后松手，按住水纹唤醒后代。可用下方向键落雪，也可用画面旁的按钮参与。"></canvas>
   <div class="edge-shade" aria-hidden="true"></div>
   <header><a class="wordmark" href="../design-review-v2/" aria-label="返回视觉稿">黄河从这里出发<span>青海 · 曲麻莱</span></a><div id="toolbar" hidden><button id="sound" aria-pressed="true" title="声音">声音 开</button><button id="pause" aria-label="暂停">暂停</button><button id="restart" aria-label="从头重播">重播</button></div></header>
   <section id="intro" aria-labelledby="title"><p class="eyebrow">青海 · 曲麻莱</p><h1 id="title">黄河从<br>这里出发。</h1><p class="intro-copy">从草叶上的一滴露珠开始。<br>走过河源、牧野与云雪，认识水滋养的生活。</p><div class="start-actions"><button id="start" class="primary" disabled>画面正在准备</button><button id="watch" class="text-button" disabled>静静观看 <span aria-hidden="true">↗</span></button></div><div class="chapter-shortcuts"><button id="culture-start" class="text-button snow-shortcut" disabled>走进牧野 <span aria-hidden="true">↗</span></button><button id="mountain-start" class="text-button snow-shortcut" disabled>看看玉珠峰 <span aria-hidden="true">↗</span></button><button id="pasture-start" class="text-button snow-shortcut" disabled>试试画水路 <span aria-hidden="true">↗</span></button><button id="snow-start" class="text-button snow-shortcut" disabled>听见马蹄 <span aria-hidden="true">↗</span></button><button id="finale-start" class="text-button snow-shortcut" disabled>唤醒水纹 <span aria-hidden="true">↗</span></button></div><p class="footnote">桌面体验 · 可随时暂停</p></section>
   <p id="chapter" hidden></p><p id="location" hidden></p>
+  <p id="lens-progress" role="status" aria-atomic="true" hidden></p>
   <div id="caption" role="status" aria-live="polite"></div>
   <p id="scene-hint" hidden aria-live="polite"></p>
   <div id="gesture" hidden><div class="gesture-line" aria-hidden="true"><i></i></div><p id="gesture-label"></p><button id="continue">随水前行 <span aria-hidden="true">→</span></button><small id="keyboard-hint"></small></div>

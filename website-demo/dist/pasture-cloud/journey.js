@@ -1,8 +1,11 @@
 /**
  * Time and input for the desktop story prototype. Times describe this prototype,
- * not the final film's duration. Coordinates use CSS pixels.
+ * not the final film's duration. Snow uses world-space pointer coordinates;
+ * tap tolerances for gathering use CSS pixels.
  * No timers: pausing or withholding tick() freezes every pending transition.
  */
+import { lensStart, spotAt, DISCOVERY_TIME, FINAL_DETAIL_TIME, subjectCount } from './pasture-lens.js';
+import { CLOUD_OPENS, echoAt, LANDING_HOLD, MAX_TAPS, phraseClosesAt } from './hoof-exchange.js';
 import { toStoryTime } from './culture-timeline.js';
 const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
 const ease = n => (1 - Math.cos(Math.PI * clamp(n))) / 2;
@@ -17,14 +20,13 @@ const GATES = [
   ['nourish', NOURISH], ['gather', GATHER], ['pasture', PASTURE],
   ['hoof', HOOF], ['snow', SNOW], ['wake', WAKE],
 ];
-// Each motion owns one continuous portion of the same story clock. A pointer
-// release hands that exact pose to the carry; it never starts a separate clip.
+// These are the story intervals each action hands back to playback.
 const MOTIONS = {
-  nourish: { field: 'nourish', start: NOURISH, end: NOURISHED, direction: 1 },
-  gather: { field: 'gather', start: GATHER, end: GATHERED, tap: true },
-  wind: { field: 'lift', start: WIND, end: SKY, direction: -1 },
-  snow: { field: 'fall', start: SNOW, end: LAND, direction: 1 },
-  wake: { field: 'wake', start: WAKE, end: AWAKE, tap: true },
+  nourish: { field: 'nourish', start: NOURISH, end: NOURISHED },
+  gather: { field: 'gather', start: GATHER, end: GATHERED },
+  wind: { field: 'lift', start: WIND, end: SKY },
+  snow: { field: 'fall', start: SNOW, end: LAND },
+  wake: { field: 'wake', start: WAKE, end: AWAKE },
 };
 const EPS = 1e-8;
 
@@ -34,10 +36,10 @@ export class Journey {
     this.state = {
       time: 0, started: false, paused: false, mode: 'interactive',
       explore: 0.35, nourish: 0, gather: 0, lift: 0, fall: 0, wake: 0,
-      dragging: false, waiting: null, ended: false,
+      dragging: false, waiting: null, ended: false, pastureIdle: 0, lens: lensStart(),
       waterPath: [], pathDraft: [],
-      hoofResponses: 0, hoofPulse: 0, hoofClock: 0, hoofSettling: false,
-      wakeWarmth: 0, wakeHolding: false,
+      hoofTaps: [], hoofTapPositions: [], hoofResponses: 0, hoofClock: 0, hoofSettling: false,
+      wakeWarmth: 0, wakeHolding: false, snowHand: null,
     };
     this._clear();
   }
@@ -46,10 +48,7 @@ export class Journey {
     this._passed = new Set();
     this._drag = null;
     this._transition = null;
-    this._dwell = null;
     this._pathDrawing = false;
-    this._hoofCooldown = 0;
-    this._hoofRelease = null;
   }
 
   _emit(type, detail = {}) {
@@ -63,10 +62,10 @@ export class Journey {
     Object.assign(this.state, {
       time: 0, started: false, paused: false, mode,
       explore: 0.35, nourish: 0, gather: 0, lift: 0, fall: 0, wake: 0,
-      dragging: false, waiting: null, ended: false,
+      dragging: false, waiting: null, ended: false, pastureIdle: 0, lens: lensStart(),
       waterPath: [], pathDraft: [],
-      hoofResponses: 0, hoofPulse: 0, hoofClock: 0, hoofSettling: false,
-      wakeWarmth: 0, wakeHolding: false,
+      hoofTaps: [], hoofTapPositions: [], hoofResponses: 0, hoofClock: 0, hoofSettling: false,
+      wakeWarmth: 0, wakeHolding: false, snowHand: null,
     });
     return this.state;
   }
@@ -94,16 +93,18 @@ export class Journey {
     if (next === 'auto' && this.state.waiting) {
       // Preserve the current pose when automatic viewing takes over a gesture.
       const from = this.state.waiting;
+      if (from === 'snow' && this.state.snowHand) {
+        this._releaseSnow();
+        return;
+      }
       if (this._pathDrawing) this._commitPath();
       this._pathDrawing = false;
       this.state.pathDraft = [];
       this.state.wakeHolding = false;
-      this._hoofRelease = null;
       this.state.hoofSettling = false;
       this._drag = null;
       this.state.dragging = false;
       this._transition = null;
-      this._dwell = null;
       this._passed.add(from);
       this.state.waiting = null;
       this._emit('advance', { from, reason: 'auto' });
@@ -114,18 +115,34 @@ export class Journey {
     const s = this.state;
     if (!s.started || s.paused || s.ended || !Number.isFinite(dt) || dt <= 0) return s;
     let remaining = dt;
-    s.hoofPulse = Math.max(0, s.hoofPulse - dt / 1.15);
-    this._hoofCooldown = Math.max(0, this._hoofCooldown - dt);
-    if (s.waiting === 'hoof') s.hoofClock += dt;
+    if (s.waiting === 'pasture') {
+      s.pastureIdle += dt;
+      const lens=s.lens;
+      if (lens.target) {
+        const previousDwell=lens.dwell;
+        lens.dwell = Math.min(4,lens.dwell+dt);
+        if (lens.dwell >= DISCOVERY_TIME && !lens.found.some(spot=>spot.id===lens.target.id)) {
+          lens.found.push(lens.target);
+          this._emit('pasture-discovery',{subject:lens.target.id,count:lens.found.length});
+        }
+        if (lens.found.length===subjectCount && lens.dwell>=FINAL_DETAIL_TIME) {
+          remaining -= Math.max(0,FINAL_DETAIL_TIME-previousDwell);
+          lens.dwell = FINAL_DETAIL_TIME;
+          this._advance('pasture','all-found');
+        }
+      }
+    }
 
     // Interaction time is distinct from story time: a held spring or a calling
     // horse keeps breathing without moving the playhead past its scene.
-    if (this._hoofRelease !== null) {
-      const used = Math.min(remaining, this._hoofRelease);
-      this._hoofRelease -= used;
+    if (s.waiting === 'hoof') {
+      const taps = s.hoofTaps;
+      const finish = taps.length ? echoAt(taps, taps.length - 1) + LANDING_HOLD : Infinity;
+      const used = Math.min(remaining, finish - s.hoofClock);
+      s.hoofClock += used;
+      if (s.hoofClock >= phraseClosesAt(taps)) s.hoofSettling = true;
+      if (s.hoofClock < finish - EPS) return s;
       remaining -= used;
-      if (this._hoofRelease > EPS) return s;
-      this._hoofRelease = null;
       s.hoofSettling = false;
       this._advance('hoof', 'response');
     }
@@ -145,28 +162,23 @@ export class Journey {
       const used = Math.min(remaining, tr.duration - tr.elapsed);
       tr.elapsed += used;
       remaining -= used;
-      const p = ease(tr.elapsed / tr.duration);
-      if (tr.gate === 'pasture') {
-        s.explore = tr.from + (tr.to - tr.from) * p;
-      } else {
-        this._setProgress(tr.gate, tr.from + (tr.to - tr.from) * p);
+      const u = clamp(tr.elapsed / tr.duration);
+      if (tr.kind === 'return-snow') {
+        const remainingOffset = 1 - ease(u);
+        s.snowHand = {x:tr.hand.x * remainingOffset, y:tr.hand.y * remainingOffset};
+        if (u >= 1 - EPS) {
+          s.snowHand = null;
+          this._transition = null;
+        }
+        return s;
       }
+      // The flake supplies its own curve through space. Keep its clock linear.
+      const p = tr.gate === 'snow' ? u : ease(u);
+      this._setProgress(tr.gate, tr.from + (tr.to - tr.from) * p);
       if (tr.elapsed < tr.duration - EPS) return s;
-      if (tr.gate === 'pasture') s.explore = tr.to;
-      else this._setProgress(tr.gate, tr.to);
+      this._setProgress(tr.gate, tr.to);
       this._transition = null;
-      if (tr.kind === 'carry') this._advance(tr.gate, 'gesture');
-      // Cancellation returns to the same waiting scene without continuing it.
-      if (s.waiting && this._dwell === null) return s;
-    }
-
-    if (this._dwell !== null) {
-      const used = Math.min(remaining, this._dwell);
-      this._dwell -= used;
-      remaining -= used;
-      if (this._dwell > EPS) return s;
-      this._dwell = null;
-      this._advance('pasture', 'gesture');
+      this._advance(tr.gate, 'gesture');
     }
 
     if (s.waiting || s.dragging || remaining <= EPS) return s;
@@ -253,19 +265,25 @@ export class Journey {
     return accepted;
   }
 
-  respondHoof() {
+  canTapHoof() {
     const s = this.state;
-    if (!this._canInput('hoof') || s.hoofSettling || this._hoofCooldown > EPS) return false;
-    s.hoofResponses += 1;
-    s.hoofPulse = 1;
-    this._hoofCooldown = 0.3;
-    this._emit('hoof-response', { response: s.hoofResponses });
-    // No accuracy score or missed beat. Three unhurried replies simply give
-    // the exchange a beginning, an answer and a final acknowledgement.
-    if (s.hoofResponses >= 3) {
-      s.hoofSettling = true;
-      this._hoofRelease = 0.9;
-    }
+    if (!s.started || s.paused || s.ended || s.mode !== 'interactive'
+      || s.hoofSettling || s.hoofResponses >= MAX_TAPS) return false;
+    return s.waiting === 'hoof' || (!s.waiting && s.time >= HOOF+CLOUD_OPENS && s.time < HOOF);
+  }
+
+  respondHoof(position = 0) {
+    if (!this.canTapHoof() || !Number.isFinite(position)) return false;
+    const s = this.state;
+    const taps = s.hoofTaps;
+    // A water beat played before the story clock holds at 03:08 has a negative
+    // offset. It remains in the same phrase when the second tap comes after it.
+    const at = s.time - HOOF + s.hoofClock;
+    if (taps.length && at - taps.at(-1) < .12) return false;
+    taps.push(at);
+    s.hoofTapPositions.push(clamp(position));
+    s.hoofResponses = taps.length;
+    this._emit('hoof-response', { response: taps.length, at });
     return true;
   }
 
@@ -285,22 +303,24 @@ export class Journey {
     return true;
   }
 
-  beginDrag(x, y) {
+  beginDrag(x, y, snowOrigin = null) {
     const s = this.state;
     if (!s.started || s.paused || s.ended || s.dragging || !s.waiting || s.mode !== 'interactive'
       || !Number.isFinite(x) || !Number.isFinite(y)
-      || !['pasture', 'snow', 'gather'].includes(s.waiting)) return false;
+      || !['snow', 'gather'].includes(s.waiting)) return false;
     // A completed action is already continuing, not a new input gate.
     if (this._transition?.kind === 'carry') return false;
     this._transition = null;
-    this._dwell = null;
-    this._drag = {
-      x, y, kind: s.waiting, explore: s.explore, nourish: s.nourish,
-      gather: s.gather, lift: s.lift, fall: s.fall, wake: s.wake,
-      distance: 0, invalid: false,
-    };
+    this._drag = {x, y, kind:s.waiting, distance:0, invalid:false};
     s.dragging = true;
-    this._emit(`${s.waiting}-${MOTIONS[s.waiting]?.tap ? 'touch' : 'drag'}`);
+    if (s.waiting === 'snow') {
+      // Snow input is in world units. Preserve the original grip even when
+      // the visitor touches an arm of the crystal rather than its centre.
+      const hand = s.snowHand || snowOrigin || {x:0, y:0};
+      this._drag.hand = {x:hand.x, y:hand.y + 3};
+      s.snowHand = {...this._drag.hand};
+    }
+    this._emit(s.waiting === 'snow' ? 'snow-drag' : 'gather-touch');
     return true;
   }
 
@@ -309,20 +329,16 @@ export class Journey {
     const d = this._drag;
     if (!Number.isFinite(x) || !Number.isFinite(y)) {
       // A malformed touch cannot be treated as a successful stationary tap.
-      if (MOTIONS[d.kind]?.tap) d.invalid = true;
+      if (d.kind === 'gather') d.invalid = true;
       return;
     }
-    if (MOTIONS[d.kind]?.tap) {
-      d.distance = Math.max(d.distance, Math.hypot(x - d.x, y - d.y));
-    } else if (d.kind === 'pasture') {
-      const dx = x - d.x;
-      this.state.explore = clamp(d.explore - dx / 460);
-      d.distance = Math.max(d.distance, Math.abs(dx));
+    if (d.kind === 'snow') {
+      this.state.snowHand = {
+        x:clamp(d.hand.x + x - d.x, -140, 140),
+        y:clamp(d.hand.y + y - d.y, -30, 300),
+      };
     } else {
-      const motion = MOTIONS[d.kind];
-      const dy = (y - d.y) * motion.direction;
-      this._setProgress(d.kind, clamp(d[motion.field] + dy / 260));
-      d.distance = dy;
+      d.distance = Math.max(d.distance, Math.hypot(x - d.x, y - d.y));
     }
   }
 
@@ -331,27 +347,17 @@ export class Journey {
     if (!d || this.state.paused) return false;
     this._drag = null;
     this.state.dragging = false;
-    const motion = MOTIONS[d.kind];
-    if (motion?.tap && !d.invalid && d.distance <= 24) {
-      this._emit('release', { from: d.kind, accepted: true });
-      this._carry(d.kind);
+    if (d.kind === 'snow') {
+      this._emit('release', {from:'snow', accepted:true});
+      this._releaseSnow();
       return true;
     }
-    if (d.kind === 'pasture' && d.distance >= 36) {
-      this._dwell = 1.5;
-      this._emit('release', { from: d.kind, accepted: true });
-      return true;
-    }
-    // Keep the original wind threshold; downward gestures tolerate ordinary
-    // floating-point error at their six-percent boundary.
-    const tolerance = d.kind === 'wind' ? 0 : EPS;
-    if (motion && !motion.tap && this.state[motion.field] + tolerance >= d[motion.field] + 0.06) {
+    if (!d.invalid && d.distance <= 24) {
       this._emit('release', { from: d.kind, accepted: true });
       this._carry(d.kind);
       return true;
     }
     this._emit('release', { from: d.kind, accepted: false });
-    this._returnDrag(d);
     return false;
   }
 
@@ -368,52 +374,56 @@ export class Journey {
     if (!d) return false;
     this._drag = null;
     this.state.dragging = false;
-    this._returnDrag(d);
+    if (d.kind === 'snow') {
+      this._transition = {kind:'return-snow', hand:this.state.snowHand, elapsed:0, duration:.45};
+    }
     this._emit('cancel', { from: d.kind });
     return true;
   }
 
-  _returnDrag(d) {
-    // Contact only changes a visual response in the renderer, never the clock.
-    // Releasing a long drag or cancelling therefore stays at the same tap gate.
-    if (MOTIONS[d.kind]?.tap) {
-      this._transition = null;
-      return;
-    }
-    const field = d.kind === 'pasture' ? 'explore' : MOTIONS[d.kind].field;
-    this._transition = {
-      kind: 'return', gate: d.kind,
-      from: this.state[field],
-      to: d[field],
-      elapsed: 0, duration: 0.7,
-    };
+  aimLens(x, y) {
+    if (!this._canInput('pasture') || !Number.isFinite(x) || !Number.isFinite(y)) return;
+    const s = this.state, lens = s.lens;
+    if (lens.found.length===subjectCount) return;
+    lens.x = clamp(x, 32, 1568);
+    lens.y = clamp(y, 32, 868);
+    const target=spotAt(lens.x,lens.y,lens.target);
+    if (target!==lens.target) lens.dwell=0;
+    lens.target=target;
+    s.pastureIdle = 0;
+  }
+
+  leaveLens() {
+    if (!this._canInput('pasture') || this.state.lens.found.length===subjectCount) return;
+    this.state.lens.target = null;
+    this.state.lens.dwell = 0;
   }
 
   continue() {
     const s = this.state;
     if (!s.started || s.paused || s.ended || !s.waiting) return false;
+    if (s.waiting==='pasture' && s.lens.found.length===subjectCount) return false;
     if (s.waiting === 'hoof') {
-      if (s.hoofSettling) return false;
-      s.hoofPulse = 1;
-      s.hoofSettling = true;
-      this._hoofRelease = 0.9;
-      this._emit('hoof-response', { response: s.hoofResponses, reason: 'continue' });
-      return true;
+      if (s.hoofTaps.length) return false;
+      return this.respondHoof();
     }
     if (s.waiting === 'wake') return this.beginWake();
+    if (s.waiting === 'snow') {
+      this._releaseSnow();
+      return true;
+    }
     if (this._pathDrawing) this._commitPath();
     this._pathDrawing = false;
     s.pathDraft = [];
     this._drag = null;
     s.dragging = false;
     this._transition = null;
-    this._dwell = null;
     if (MOTIONS[s.waiting]) this._carry(s.waiting);
     else this._advance('pasture', 'continue');
     return true;
   }
 
-  _carry(gate) {
+  _carry(gate, duration) {
     // The visitor has handed motion back to the story: hide the waiting prompt
     // immediately, while the same time/progress pose continues along the carry.
     const motion = MOTIONS[gate];
@@ -422,8 +432,18 @@ export class Journey {
     this._passed.add(gate);
     this._transition = {
       kind: 'carry', gate, from, to: 1,
-      elapsed: 0, duration: Math.max(0.45, (1 - from) * (motion.end - motion.start)),
+      elapsed: 0, duration: duration ?? Math.max(0.45, (1 - from) * (motion.end - motion.start)),
     };
+  }
+
+  _releaseSnow() {
+    const s = this.state;
+    this._drag = null;
+    s.dragging = false;
+    s.snowHand ??= {x:0, y:0};
+    // A lower release has less air to cross. The landing occupies the same
+    // story beat for audio, captions, automatic viewing and later chapters.
+    this._carry('snow', .70 + 1.55 * (1 - clamp(s.snowHand.y / 300)));
   }
 
   _advance(from, reason) {
@@ -442,6 +462,7 @@ export class Journey {
   }
 
   _syncProgress() {
+    if (this.state.time >= toStoryTime(88) && this.state.time <= PASTURE) this.state.explore = 0;
     if (this.state.time > WAKE) this.state.wakeWarmth = 1;
     for (const { field, start, end } of Object.values(MOTIONS)) {
       this.state[field] = clamp((this.state.time - start) / (end - start));
@@ -454,16 +475,21 @@ export class Journey {
     this._clear();
     const s = this.state;
     s.time = clamp(time, 0, END);
+    s.explore = s.time < toStoryTime(88) ? .35 : 0;
+    s.pastureIdle = 0;
+    s.lens = lensStart();
     s.started = true;
     s.ended = s.time === END;
     s.dragging = false;
     s.waiting = null;
     s.pathDraft = [];
     s.hoofResponses = 0;
-    s.hoofPulse = 0;
+    s.hoofTaps = [];
+    s.hoofTapPositions = [];
     s.hoofClock = 0;
     s.hoofSettling = false;
     s.wakeHolding = false;
+    s.snowHand = null;
     s.wakeWarmth = s.time > WAKE ? 1 : 0;
     for (const [name, at] of GATES) if (s.time > at) this._passed.add(name);
     if (s.mode === 'interactive' && !s.ended) {

@@ -1,8 +1,10 @@
+import { createPastureLens, subjectCount, tourEnd } from './pasture-lens.js';
 import { passageAt, toBaseTime, LIFE_SHOTS, LIFE_CUT_DURATION, lifeShotAt } from './culture-timeline.js';
 
 export function createCultureScene({ ctx, images, base, part, cloud, ease, seg, mix }) {
   const W = 1600, H = 900;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lens = createPastureLens({ctx, images, ease, mix, reduced});
   const smooth = p => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, p)))) / 2;
   function tint(alpha, color = '#f3f6ee') {
     if (alpha <= 0) return;
@@ -115,28 +117,42 @@ export function createCultureScene({ ctx, images, base, part, cloud, ease, seg, 
     ctx.restore();
   }
   function pasture(b, s, a, alpha) {
+    const tour = s.mode === 'auto';
+    const departure = tour ? tourEnd : 98;
+    const full = tour || s.lens.found.length === subjectCount;
+    const closingTime = full && b >= departure ? b-departure : null;
+    const exit = full ? 0 : ease(b, departure, departure + 1.25);
+    const coast = ease(b, departure + (full ? 2.45 : .4), 109.85);
+    const enter = ease(b, 89, 95.8);
     ctx.save(); ctx.globalAlpha = alpha;
-    // Water -> grazing animals -> the wool beside the tent. The visitor's
-    // horizontal observation remains active, then hands its framing to the edit.
-    const towardLife = ease(b, 100, 109), viewX = mix(mix(660, 850, s.explore), 920, towardLife);
-    photo('pastoralLife', mix(1.16, 1.22, towardLife), viewX, mix(500, 455, towardLife));
-    if (b < 100) {
-      ctx.save(); ctx.globalAlpha *= (1 - ease(b, 98, 100)) * .6;
-      ctx.lineWidth = 2; ctx.strokeStyle = '#f4f7e7';
-      const path = [[245,713],[325,695],[410,679],[505,658],[575,632]];
-      ctx.beginPath(); ctx.moveTo(...path[0]);
-      const reach = ease(b, 90, 97) * (path.length - 1);
-      for(let i=1;i<path.length;i++) if(reach>=i)ctx.lineTo(...path[i]);
-      else if(reach>i-1){ctx.lineTo(mix(path[i-1][0],path[i][0],reach-i+1),mix(path[i-1][1],path[i][1],reach-i+1));break;}
-      ctx.stroke(); ctx.restore();
+    photo('pastoralLife', 1 + .15*(1-enter) + .68*coast,
+      mix(800,915,coast), mix(450,495,coast));
+    ctx.restore();
+    const observation = lens.draw(b,s,a,alpha,exit,closingTime);
+    const near = ease(b, 105, 110);
+    ctx.save();ctx.globalAlpha = alpha;
+    waterside('pastoralLife', a, near*(1-observation.show));
+    if (b > 109.25) viewVeil(ease(b, 109.25, 110));
+    const shoreX=mix(505,320,coast), shoreY=mix(752,748,near), shoreH=mix(78,110,near);
+    const grip=observation.grip;
+    if (grip && closingTime !== null) {
+      const land=ease(closingTime,.12,2.05);
+      // One spirit releases the handle and comes to rest in its own reflection.
+      // With reduced motion the two still poses dissolve through an empty beat.
+      if (reduced) {
+        if (land<.5) companion(grip.x,grip.y,69,a,0,1-2*land,0);
+        else companion(shoreX,shoreY,shoreH,a,0,2*land-1);
+      } else {
+        companion(mix(grip.x,shoreX,land),mix(grip.y,shoreY,land)-42*Math.sin(Math.PI*land),
+          mix(69,shoreH,land),a,.08*coast,1,ease(land,.75,1));
+      }
+    } else {
+      if (grip) companion(grip.x,grip.y,69,a,0,observation.show,0);
+      if (observation.show<1) companion(shoreX,shoreY,shoreH,a,.08*coast,1-observation.show);
     }
     ctx.restore();
-    ctx.save(); ctx.globalAlpha = alpha;
-    const near = ease(b, 105, 110);
-    waterside('pastoralLife', a, near);
-    if (b > 109.25) viewVeil(ease(b, 109.25, 110));
-    companion(mix(350, 320, near), mix(790, 748, near), mix(78, 110, near), a, -.03 + .065 * towardLife);
-    ctx.restore();
+    observation.closing = closingTime !== null && closingTime < 3.15;
+    return observation;
   }
   function lifeShot(shot, u, a) {
     // The last four seconds on the felt pad belong to Xiaomaqu's wish:
@@ -186,9 +202,9 @@ export function createCultureScene({ ctx, images, base, part, cloud, ease, seg, 
     // living landscape. The existing drag controls this same composition.
     if (b >= 88 && b < 110 && !passage) {
       const alpha = ease(b, 88, 92);
-      pasture(b, s, a, alpha);
+      const observation = pasture(b, s, a, alpha);
       if (b < 92) tint(Math.sin(Math.PI * seg(b, 88, 92)) ** 2 * .58);
-      return { shot: 'pastoralLife' };
+      return { shot: 'pastoralLife', lensLabel:observation.label, lensCount:observation.show>.6 ? observation.count : null, closing:observation.closing };
     }
     if (b >= 110 && b < 118.5 && !passage) {
       const tilt = ease(b, 110.35, 115.5);
