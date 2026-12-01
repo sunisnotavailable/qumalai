@@ -1,8 +1,3 @@
-# Build the public runtime from the current source in this private repository.
-# No Base directory is needed. Only the generated publish directory is public.
 [build]
-  command = "node output/netlify-publish/build-publish.mjs"
-  publish = "output/netlify-publish/publish"
-
-[build.environment]
-  NODE_VERSION = "22"
+  command = ""
+  publish = "public-release"

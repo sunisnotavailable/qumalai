@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黄河从这里出发 · 一滴水的愿望</title>
+  <meta name="description" content="从草叶上的一滴露珠出发，滋养、汇聚、升云、化雪，在代代相续中走向河源。曲麻莱文旅亲子科普交互影像桌面版。">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="science.css">
+</head>
+<body>
+<main id="stage" aria-label="从露珠初醒到源流不息的完整主线交互影像">
+  <canvas id="scene" tabindex="0" aria-label="蓝白绘本中的水、云雪与代代相续的水灵。左右移动开场落叶，落稳后牵着水滴绕石头，把水送到根边，也可用方向键和辅助按钮。按空格回应神驹，把小玛曲送向雪坡后松手，在春叶旁轻拨叶缘，看新水灵身上的纹样。可用下方向键落雪，也可用画面旁的按钮参与。"></canvas>
+  <button id="meet-dot" type="button" hidden aria-haspopup="dialog" aria-controls="meet-card"><i class="book-mark" aria-hidden="true"></i></button>
+  <dialog id="meet-card" aria-labelledby="meet-title"><h2 id="meet-title"></h2><p id="meet-story"></p><p id="meet-note" hidden></p><details id="meet-sources" hidden><summary>资料出处</summary><div id="meet-links"></div></details><button class="primary" id="meet-return" type="button">继续同行</button></dialog>
+  <div class="edge-shade" aria-hidden="true"></div>
+  <header><div id="toolbar" hidden><button id="settings-toggle" type="button" aria-label="故事设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-dialog"><span aria-hidden="true">⚙</span></button></div></header>
+  <dialog id="settings-dialog" aria-labelledby="settings-heading">
+   <div class="settings-head"><h2 id="settings-heading">故事设置</h2><button id="settings-close" aria-label="回到故事">×</button></div>
+   <div class="settings-grid"><button id="sound" aria-pressed="true">声音 开</button><button id="pause">暂停</button><button id="science-open">沿途发现</button><button id="restart">从头重播</button></div>
+   <details id="intro-extras"><summary>选一段体验</summary><div class="intro-extra-content"><div class="chapter-shortcuts"><button id="leaf-start" class="text-button snow-shortcut" disabled>落叶选落点 ↗</button><button id="knot-start" class="text-button snow-shortcut" disabled>毛袋系结 ↗</button><button id="cloud-start" class="text-button snow-shortcut" disabled>神驹到云 ↗</button><button id="culture-start" class="text-button snow-shortcut" disabled>走进牧野 <span aria-hidden="true">↗</span></button><button id="mountain-start" class="text-button snow-shortcut" disabled>看看玉珠峰 <span aria-hidden="true">↗</span></button><button id="pasture-start" class="text-button snow-shortcut" disabled>给小芽送水 <span aria-hidden="true">↗</span></button><button id="snow-start" class="text-button snow-shortcut" disabled>听见马蹄 <span aria-hidden="true">↗</span></button><button id="finale-start" class="text-button snow-shortcut" disabled>春叶揭纹 <span aria-hidden="true">↗</span></button></div></div></details>
+   <div class="settings-extra"><button id="watch" class="text-button" disabled>只看故事 <span aria-hidden="true">↗</span></button><a href="./">回到故事开场</a></div>
+  </dialog>
+  <section id="intro" aria-labelledby="title"><h1 id="title">黄河从<br>这里出发</h1><p class="intro-copy">陪小玛曲走过青海曲麻莱，看一滴水怎样滋养大地。</p><div id="asset-loading" aria-busy="true"><p id="asset-loading-label" role="status">正在准备旅途中的画面…</p><progress id="asset-loading-progress" aria-label="画面加载进度" max="1" value="0"></progress></div><div class="start-actions"><button id="start" class="primary" hidden disabled>开始</button></div></section>
+  <dialog id="discovery-intro" aria-labelledby="discovery-intro-title"><span class="book-mark" aria-hidden="true"></span><h2 id="discovery-intro-title">沿途发现</h2><p>旅途中看到这个标记，可以点开了解更多。</p><button id="discovery-intro-continue" class="primary" type="button">开始同行 →</button></dialog>
+  <p id="chapter" hidden></p><p id="location" hidden></p>
+  <p id="lens-progress" role="status" aria-atomic="true" hidden></p>
+  <button id="scene-reading" type="button" aria-haspopup="dialog" aria-controls="science-dialog" aria-label="阅读科普" hidden><span class="book-mark" aria-hidden="true"></span></button>
+  <div id="caption" role="status" aria-live="polite"></div>
+  <aside id="cloud-note" hidden aria-live="polite" aria-atomic="true"><h2 id="cloud-title"></h2><p id="cloud-detail"></p></aside>
+  <div id="cloud-actions" hidden><p id="cloud-complete" hidden role="status">你陪小玛曲升入云中了。</p><button id="cloud-next" type="button">略过操作，继续故事 →</button><button id="cloud-retry" type="button" hidden>再试一次 ↺</button></div>
+  <aside id="meadow-note" hidden aria-live="polite"><h2 id="meadow-title"></h2><p id="meadow-detail"></p><small id="meadow-footnote"></small></aside>
+  <button id="meadow-skip" hidden type="button">继续看故事 →</button>
+  <aside id="nourish-note" hidden aria-live="polite" aria-atomic="true"><h2 id="nourish-title"></h2><p id="nourish-detail"></p></aside>
+  <p id="scene-hint" hidden aria-live="polite"></p>
+  <div id="gesture" hidden><div class="gesture-line" aria-hidden="true"><i></i></div><p id="gesture-label"></p><button id="continue">随水前行 <span aria-hidden="true">→</span></button><small id="keyboard-hint"></small></div>
+  <section id="pause-panel" hidden><p>在这里，停留一会儿。</p><button id="resume" class="primary">继续同行</button></section>
+  <section id="ending" hidden aria-labelledby="ending-title">
+    <div id="ending-heading"><p class="eyebrow">青海 · 曲麻莱</p><h2 id="ending-title">黄河从这里出发</h2></div>
+    <div id="ending-message"><p class="ending-poem">黄河之水天上来。<br>一滴水的愿望，生生不息。</p></div>
+    <div id="ending-actions" hidden inert>
+      <button id="again" class="primary">再走一次 <span aria-hidden="true">↺</span></button>
+      <button id="science-ending" type="button">回看沿途发现 <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+  <dialog id="science-dialog" aria-labelledby="science-title"><div class="science-header"><div class="science-brand">小玛曲的发现</div></div><nav id="science-tabs" aria-label="发现主题"></nav><div id="science-content"></div><footer class="science-footer"><button id="science-return" type="button">回到开场 →</button></footer></dialog>
+  <div id="progress" hidden aria-hidden="true"><i></i></div>
+  <p id="error" role="alert" hidden>画面暂时没有加载完成，请刷新重试。</p>
+</main>
+<script src="startup-guard.js"></script><script src="onetake-motion.js"></script><script type="module" src="scene.js"></script><script type="module" src="narration-preview.js"></script>
+</body></html>

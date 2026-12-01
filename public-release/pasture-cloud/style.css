@@ -1,0 +1,219 @@
+:root{--ink:#233e60;--muted:#526f89;--paper:#f6f7ee;--blue:#b7d5ed;--line:rgba(40,70,100,.2);color-scheme:light;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+#location{position:absolute;left:6vw;bottom:126px;z-index:3;font-size:14px;letter-spacing:.18em;text-shadow:0 1px 4px #fff,0 0 18px #f3f7eb;pointer-events:none}
+#intro .chapter-shortcuts{max-width:510px;gap:0 24px}
+#ending .local-memories{font-size:12px;letter-spacing:.28em;color:#3d5b70}
+#stage[data-shot="tentLife"] .wordmark,#stage[data-shot="tentLife"] #chapter{color:#f9f4e5;text-shadow:0 1px 5px #173047,0 0 18px #173047}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#b7d5ed}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:wait;opacity:.6}button:focus-visible,a:focus-visible{outline:2px solid #244e7b;outline-offset:7px}button{border:0}a{color:inherit;text-decoration:none}button:hover,a:hover{color:#0f345d}button:active{transform:translateY(1px)}[hidden]{display:none!important}
+#stage{position:relative;width:100vw;height:100dvh;isolation:isolate;overflow:hidden;min-height:500px}#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}#stage[data-waiting] #scene{cursor:grab}#stage[data-dragging="true"] #scene{cursor:grabbing}.edge-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(228,241,250,.18),transparent 20%,transparent 68%,rgba(229,240,249,.34));z-index:1}
+header{position:absolute;top:30px;left:38px;right:38px;display:flex;align-items:flex-start;justify-content:space-between;z-index:8;pointer-events:none}.wordmark{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:18px;letter-spacing:.16em;line-height:1.5;text-shadow:0 1px 12px #e9f5ff;pointer-events:auto}.wordmark span{font-family:"PingFang SC",sans-serif;display:block;font-size:10px;letter-spacing:.3em;margin-top:7px}#toolbar{display:flex;gap:7px;pointer-events:auto}#toolbar button{min-height:40px;padding:8px 14px;background:rgba(242,248,251,.75);border:1px solid rgba(255,255,255,.6);border-radius:30px;font-size:12px;letter-spacing:.08em;backdrop-filter:blur(8px)}#toolbar button:hover{background:rgba(255,255,255,.9)}
+#intro{position:absolute;z-index:4;left:9vw;top:25%;max-width:500px;text-shadow:0 2px 24px #e9f4fb}#intro::before{content:"";position:absolute;z-index:-1;inset:-90px -110px -80px;background:radial-gradient(ellipse,rgba(233,244,251,.85),rgba(233,244,251,0) 72%);pointer-events:none}.eyebrow{font-size:12px;font-weight:400;letter-spacing:.3em;margin:0 0 24px}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:400;letter-spacing:.1em;line-height:1.25;margin:0 0 23px;text-wrap:balance}h1{font-size:clamp(42px,5vw,76px)}h2{font-size:clamp(35px,4vw,62px)}.intro-copy{font-size:14px;line-height:2;letter-spacing:.13em;margin:0 0 29px}.start-actions{display:flex;gap:25px;align-items:center}.primary{border:1px solid rgba(255,255,255,.85);background:#f6f9f3;box-shadow:0 5px 25px #34547714;border-radius:40px;padding:14px 28px;font-size:14px;letter-spacing:.1em;min-height:48px}.primary:hover{background:white}.text-button{padding:14px 0;background:none;letter-spacing:.12em;font-size:12px}.text-button span{margin-left:12px}.footnote{margin-top:20px;font-size:10px;letter-spacing:.16em;color:var(--muted)}
+#chapter{position:absolute;left:40px;top:116px;font-size:11px;letter-spacing:.2em;z-index:3;writing-mode:vertical-rl;line-height:2.2;text-shadow:0 1px 9px #f4f8fb}
+#caption{position:absolute;bottom:61px;left:18%;right:18%;text-align:center;font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(17px,1.5vw,23px);letter-spacing:.15em;line-height:1.6;z-index:3;text-shadow:0 1px 3px #eff7ff,0 0 20px #edf5ff,0 0 35px #edf5ff;pointer-events:none;transition:opacity .35s}#stage[data-waiting] #caption{bottom:166px}#gesture{position:absolute;bottom:45px;left:50%;transform:translateX(-50%);z-index:5;text-align:center;min-width:340px;text-shadow:0 1px 16px #eff7ff}#gesture p{font-size:13px;letter-spacing:.16em;margin:10px 0}#gesture button{background:rgba(246,250,253,.85);border:1px solid rgba(255,255,255,.9);border-radius:25px;padding:9px 20px;font-size:12px;min-height:36px}#gesture small{display:block;font-size:10px;color:#45637d;margin-top:9px;letter-spacing:.08em}.gesture-line{height:20px;width:94px;margin:auto;position:relative}.gesture-line:before{content:"";position:absolute;left:0;right:0;top:10px;border-top:1px solid #486d9580}.gesture-line i{position:absolute;left:42px;top:5px;width:10px;height:10px;border:1px solid #456b97;background:#f4faff;border-radius:50%;box-shadow:0 0 0 5px #e9f6ff70;animation:guide 3s ease-in-out infinite}#gesture[data-kind="wind"] .gesture-line{transform:rotate(-90deg);margin-bottom:24px}#stage[data-dragging="true"] .gesture-line i{animation-play-state:paused}
+#pause-panel{position:absolute;inset:0;background:rgba(221,237,249,.32);backdrop-filter:blur(5px);z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center}#pause-panel p{font-family:"Songti SC",serif;font-size:27px;letter-spacing:.15em;margin-bottom:30px}#ending{position:absolute;left:9vw;top:29%;z-index:4;text-shadow:0 1px 20px #f6faff}#ending>p:not(.eyebrow){font-size:13px;letter-spacing:.1em;margin-bottom:28px}#ending>a{display:block;margin-top:22px;font-size:11px;letter-spacing:.1em}#progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#f0f7fc60;z-index:8}#progress i{height:100%;display:block;background:#416d9b88;width:0;transform-origin:left}#error{position:absolute;bottom:10%;left:25%;right:25%;padding:20px;background:#fff9;z-index:20;text-align:center}
+#gesture{left:auto;right:4vw;transform:none;bottom:36px;background:radial-gradient(ellipse,rgba(239,247,252,.85),rgba(239,247,252,0) 72%);padding:18px 22px}#stage[data-close="true"] .wordmark,#stage[data-close="true"] #chapter{color:#f1f7fb;text-shadow:0 1px 10px #233c60}#stage[data-review] #pause-panel,#stage[data-review] #toolbar,#stage[data-review] #gesture,#stage[data-review] #progress{display:none!important}
+@keyframes guide{0%,100%{transform:translateX(-27px)}50%{transform:translateX(27px)}}@media(prefers-reduced-motion:reduce){.gesture-line i{animation:none}*{scroll-behavior:auto}}@media(max-height:680px){#intro{top:24%}h1{font-size:47px}.eyebrow{margin-bottom:14px}.intro-copy{margin-bottom:18px}#chapter{top:105px}#gesture{bottom:12px}#caption{bottom:40px}#stage[data-waiting] #caption{bottom:145px}}@media(max-width:1000px){header{left:25px;right:25px}#intro,#ending{left:7vw}#caption{left:12%;right:12%}}
+
+.snow-shortcut{display:block;margin-top:12px;padding:9px 0;border-bottom:1px solid #526f8955}#gesture[data-kind="snow"] .gesture-line{transform:rotate(90deg);margin-bottom:24px}#ending{max-width:520px}#ending:before{content:"";position:absolute;inset:-65px -75px;z-index:-1;background:radial-gradient(ellipse,#e6f1fae0,transparent 72%);pointer-events:none}
+
+#intro .snow-shortcut{display:inline-block;margin-right:26px;font-size:11px}#stage[data-night="true"] .wordmark,#stage[data-night="true"] #chapter,#stage[data-night="true"] #caption{color:#f5f2dc;text-shadow:0 1px 10px #233c60}#ending h2{font-size:clamp(35px,4vw,64px)}#ending .ending-poem{font-family:"Songti SC",serif;font-size:20px;line-height:1.9}
+
+.chapter-shortcuts{display:flex;gap:20px;flex-wrap:wrap}.chapter-shortcuts .snow-shortcut{margin-right:0!important;font-size:10px!important}#gesture[data-kind="nourish"] .gesture-line{transform:rotate(90deg);margin-bottom:24px}#gesture[data-kind="gather"] .gesture-line:before{border:1px solid #6f91ad70;border-radius:50%;width:32px;height:32px;left:30px;top:-7px}#gesture[data-kind="gather"] .gesture-line i{animation:wake-breathe 3s ease-in-out infinite}#stage[data-waiting="gather"] #scene{cursor:pointer}@media(prefers-reduced-motion:reduce){#gesture[data-kind="gather"] .gesture-line i{animation:none}}
+#stage[data-waiting="gather"] #caption{top:23%;bottom:auto}
+
+/* Each invitation belongs to its scene; no score, countdown or progress badge. */
+#stage[data-waiting="nourish"] #scene{cursor:crosshair}
+#stage[data-waiting="hoof"] #scene{cursor:pointer}
+#gesture[data-kind="nourish"] .gesture-line{transform:none;margin-bottom:12px}
+#gesture[data-kind="nourish"] .gesture-line:before{height:16px;top:2px;border:1px solid #486d9580;border-top:0;border-right:0;border-radius:0 0 0 80%}
+#gesture[data-kind="hoof"] .gesture-line:before{border:0}
+#gesture[data-kind="hoof"] .gesture-line i{animation:hoof-guide 4.6s ease-in-out infinite;box-shadow:none}
+#stage[data-waiting="hoof"] #caption{top:22%;bottom:auto}
+
+#stage[data-waiting="nourish"] #caption{top:24%;bottom:auto}
+#gesture{max-width:min(470px,44vw);min-width:330px}
+#gesture p{line-height:1.8}#gesture small{line-height:1.8;max-width:390px}
+@keyframes hoof-guide{0%,8%,24%,43%,100%{transform:scale(.8);opacity:.4}13%,32%{transform:scale(1.3);opacity:1}}
+@media(prefers-reduced-motion:reduce){#gesture[data-kind="hoof"] .gesture-line i{animation:none}}
+
+/* The picture carries the invitation. The footer keeps a quiet alternative. */
+#stage[data-playing="true"] .wordmark{font-size:14px;letter-spacing:.13em}
+#stage[data-playing="true"] .wordmark span{font-size:9px;margin-top:3px}
+#stage[data-playing="true"] #chapter{writing-mode:horizontal-tb;top:87px;left:38px;font-size:11px;letter-spacing:.12em;line-height:1.6}
+#stage[data-playing="true"] #location{top:112px;left:38px;bottom:auto;font-size:10px;letter-spacing:.16em}
+#stage[data-shot="tentLife"] #location{color:#f9f4e5;text-shadow:0 1px 5px #173047}
+#caption{font-weight:500;letter-spacing:.09em;line-height:1.7;text-wrap:balance}
+.edge-shade{background:linear-gradient(180deg,rgba(228,241,250,.08),transparent 18%,transparent 76%,rgba(229,240,249,.17))}
+#scene-hint{position:absolute;z-index:4;margin:0;transform:translate(-50%,0);width:max-content;max-width:320px;text-align:center;font-size:15px;font-weight:600;letter-spacing:.05em;line-height:1.9;color:#234861;text-shadow:0 0 2px #f8faec,0 1px 4px #f5f8ed,0 0 12px #f5f8ed;pointer-events:none;transition:opacity .16s}
+#stage[data-contact="true"] #scene-hint{color:#234966}
+#gesture{right:30px;bottom:25px;padding:10px 0;min-width:0;width:260px;max-width:28vw;background:none;text-align:right}
+#gesture .gesture-line{display:none}
+#gesture #gesture-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#gesture button{background:rgba(245,249,244,.82);border:1px solid rgba(91,130,155,.22);padding:9px 17px;min-height:38px;border-radius:22px;font-size:11px;letter-spacing:.08em;box-shadow:none}
+#gesture small{font-size:10px;line-height:1.7;letter-spacing:0;color:#3e607b;margin-top:7px}
+#stage[data-waiting] #scene{cursor:default}
+#stage[data-waiting="pasture"] #scene{cursor:crosshair}
+#stage[data-hot="true"] #scene{cursor:pointer}
+#stage[data-hot="true"][data-waiting="nourish"] #scene{cursor:crosshair}
+#stage[data-hot="true"][data-waiting="snow"] #scene{cursor:grab}
+#stage[data-contact="true"] #scene{cursor:grabbing}
+#stage[data-review] #scene-hint{display:none}
+#stage[data-snow-wish="true"] #caption{top:19%;bottom:auto;left:17%;right:17%}
+#stage[data-waiting="snow"][data-contact="true"] #scene{cursor:grabbing}
+#stage[data-waiting="pasture"] #caption{top:22%;bottom:auto}
+@media(prefers-reduced-motion:reduce){#scene-hint{transition:none}}
+
+#lens-progress{position:absolute;top:114px;left:38px;margin:0;padding:4px 11px;border:1px solid rgba(80,116,128,.22);border-radius:14px;background:rgba(244,246,230,.82);color:#305565;font-size:12px;letter-spacing:.07em;pointer-events:none;font-variant-numeric:tabular-nums}
+
+/* Progress measures decoded pictures, not an estimated waiting time. */
+#asset-loading{max-width:310px;margin:0 0 18px;color:var(--muted)}
+#asset-loading-label{font-size:12px;letter-spacing:.06em;line-height:1.8;margin:0 0 9px;font-variant-numeric:tabular-nums}
+#asset-loading-progress{display:block;width:100%;height:3px;border:0;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.45);accent-color:#557e9a}
+#asset-loading-progress::-webkit-progress-bar{background:rgba(255,255,255,.45)}
+#asset-loading-progress::-webkit-progress-value{background:#557e9a}
+#asset-loading-progress::-moz-progress-bar{background:#557e9a}
+
+/* First nourishment: all feedback lives in the same painted meadow. */
+#nourish-note{position:absolute;z-index:3;left:6vw;top:22%;width:310px;pointer-events:none;color:#2c5366;text-shadow:0 2px 15px #f0f5e8,0 0 28px #f0f5e8}
+.nourish-eyebrow{font-size:11px;letter-spacing:.24em;color:#527b7d}
+#nourish-note h2{font:500 clamp(22px,2.1vw,30px)/1.5 "Songti SC",serif;margin:15px 0 12px;letter-spacing:.08em;text-wrap:balance}
+#nourish-note p{font-size:14px;line-height:1.9;max-width:260px;margin:0;color:#42656f}
+#nourish-time-note{display:block;font-size:10px;margin-top:18px;color:#527578}
+#stage[data-water-scene="true"] #chapter{display:none}
+#stage[data-waiting="nourish"] #scene{cursor:grab}
+#stage[data-waiting="nourish"][data-dragging="true"] #scene{cursor:grabbing}
+#stage[data-water-scene="true"] #gesture{right:38px;bottom:34px;max-width:310px;width:310px}
+#stage[data-water-scene="true"] #gesture button{background:transparent;border-color:#537f8a40}
+@media(max-width:1300px){#nourish-note{left:5vw;width:250px;top:20%}#nourish-note p{font-size:13px;max-width:230px}}
+
+#meadow-note{position:absolute;z-index:3;right:7vw;top:19%;width:320px;color:#2c5366;text-shadow:0 2px 18px #eef1e6;pointer-events:none}
+#cloud-note{position:absolute;z-index:3;left:6vw;top:19%;width:330px;pointer-events:none;color:#244e6b;text-shadow:0 2px 18px #edf5f6,0 0 30px #edf5f6}
+#cloud-note h2{font:500 29px/1.5 "Songti SC",serif;letter-spacing:.07em;margin:16px 0 12px;text-wrap:balance}
+#cloud-note p{font-size:14px;line-height:1.9;margin:0;max-width:310px}
+#cloud-note small{display:block;font-size:10px;line-height:1.8;margin-top:22px;color:#42667b}
+#cloud-actions{position:absolute;z-index:5;left:38px;bottom:35px;display:flex;gap:12px}
+#cloud-actions button{background:#f4f5eac9;border:1px solid #668a9540;border-radius:22px;font-size:12px;padding:12px 18px;min-height:44px}
+#cloud-actions #cloud-retry{background:transparent}
+#stage[data-cloud-scene="true"] #chapter,#stage[data-cloud-scene="true"] #science-rail,#stage[data-cloud-scene="true"] #caption{display:none}
+#stage[data-waiting="cloud"] #scene{cursor:grab}
+#stage[data-waiting="cloud"][data-dragging="true"] #scene{cursor:grabbing}
+@media(max-width:1300px){#cloud-note{left:5vw;width:285px;top:18%}#cloud-note h2{font-size:25px}#cloud-note p{font-size:13px}}
+#meadow-note h2{font:500 29px/1.5 "Songti SC",serif;letter-spacing:.07em;margin:16px 0 12px;text-wrap:balance}
+#meadow-note p{font-size:14px;line-height:1.9;margin:0;max-width:310px}
+#meadow-footnote{display:block;font-size:10px;line-height:1.8;margin-top:18px;color:#526e73}
+#meadow-note[data-phase="spin"],#meadow-note[data-phase="finish"],#meadow-note[data-phase="out"]{left:7vw;right:auto;top:16%;width:480px}
+#meadow-note[data-phase="spin"] p,#meadow-note[data-phase="finish"] p,#meadow-note[data-phase="out"] p{max-width:450px}
+#meadow-skip{position:absolute;z-index:5;left:38px;bottom:35px;background:#f4f5eac9;border:1px solid #668a9540;border-radius:22px;font-size:11px;padding:12px 18px}
+#stage[data-meadow-scene="true"] #chapter,#stage[data-meadow-scene="true"] #science-rail,#stage[data-meadow-scene="true"] #caption{display:none}
+@media(max-width:1300px){#meadow-note{right:6vw;width:280px}#meadow-note h2{font-size:25px}#meadow-note p{font-size:13px}}
+
+/* The water spirit is the only playable instrument in the hoof conversation. */
+#stage[data-waiting="hoof"] #scene{cursor:default}
+#stage[data-waiting="hoof"][data-hot="true"] #scene{cursor:pointer}
+#stage[data-waiting="hoof"] #caption{bottom:75px;left:20%;right:20%;font-size:19px;letter-spacing:.06em}
+#stage[data-waiting="hoof"] #scene-hint{font-size:15px;letter-spacing:.04em;color:#244b6b}
+#stage[data-waiting="hoof"] #science-rail{display:none}
+#stage[data-waiting="hoof"] #gesture{bottom:17px;padding:5px;min-width:0;right:28px;max-width:240px}
+#stage[data-waiting="hoof"] #gesture-label,#stage[data-waiting="hoof"] #keyboard-hint{display:none}
+
+/* Inline guidance stays next to the current action, not the previous object. */
+#scene-hint[data-kind="meadow"],#scene-hint[data-kind="cloud"]{font-size:16px;line-height:1.7;color:#264f65;text-shadow:0 1px 5px #fffcdf,0 0 18px #f2f8eb;max-width:340px}
+#cloud-actions{flex-wrap:wrap;max-width:550px}
+#cloud-complete{flex-basis:100%;margin:0 0 3px;font-size:15px;color:#244e6b;text-shadow:0 1px 9px #edf5f6}
+#cloud-actions[data-complete="true"] #cloud-next{background:#2c5e78;color:#fff9e9;border-color:#2c5e78;box-shadow:0 3px 18px #3a64862b}
+#stage[data-waiting="meadow"] #scene{cursor:default}
+#stage[data-waiting="meadow"][data-dragging="true"] #scene{cursor:grabbing}
+#stage[data-waiting="meadow"][data-hot="true"] #scene{cursor:grab}
+/* Ascent: only the companion under the pointer advertises a grab. */
+#stage[data-waiting="cloud"] #scene{cursor:default}
+#stage[data-waiting="cloud"][data-hot="true"] #scene{cursor:grab}
+#stage[data-waiting="cloud"][data-dragging="true"] #scene{cursor:grabbing}
+/* The cloud owns the story frame during the hidden cut; pause stays available. */
+#stage[data-cloud-wipe="enter"] #caption,#stage[data-cloud-wipe="covered"] #caption,#stage[data-cloud-wipe="exit"] #caption,
+#stage[data-cloud-wipe="enter"] #chapter,#stage[data-cloud-wipe="covered"] #chapter,#stage[data-cloud-wipe="exit"] #chapter,
+#stage[data-cloud-wipe="enter"] #location,#stage[data-cloud-wipe="covered"] #location,#stage[data-cloud-wipe="exit"] #location,
+#stage[data-cloud-wipe="enter"] #science-rail,#stage[data-cloud-wipe="covered"] #science-rail,#stage[data-cloud-wipe="exit"] #science-rail{visibility:hidden;pointer-events:none}
+#scene-hint[data-kind="snow"]{font-size:16px;max-width:280px;line-height:1.8;color:#254d69;text-shadow:0 1px 5px #fff8e5,0 0 16px #f5f8ed}
+
+/* The cloud close-up carries its own short explanations, in the story frame. */
+#stage[data-snow-formation="true"] #science-rail{display:none}
+
+/* Keep the action and its response together; optional reading remains in the top bar. */
+
+#stage[data-spring-closeup="true"] #science-rail{display:none}
+#stage[data-spring-closeup="true"] #caption{top:24%;bottom:auto}
+
+#stage[data-gather-closeup="true"] #science-rail{display:none}
+#stage[data-gather-closeup="true"] #caption{top:24%;bottom:auto}
+#stage[data-shot="pastoralLife"] #scene-hint{white-space:pre-line;font-size:15px;max-width:350px;line-height:1.85}
+
+/* First visit: one story entrance, optional chapters disclosed on demand. */
+#intro{top:clamp(110px,18vh,170px);max-height:calc(100dvh - clamp(110px,18vh,170px) - 24px);max-width:540px;overflow-y:auto;padding:8px 14px 12px 8px;margin-left:-8px;scrollbar-width:thin;scrollbar-color:#91acba transparent}
+#intro-guidance{max-width:370px;font-size:12px;line-height:1.9;letter-spacing:.05em;color:#426176;margin:13px 0 18px}
+#intro-extras{max-width:430px;border-top:1px solid #526f8940;padding-top:3px}
+#intro-extras>summary{cursor:pointer;font-size:12px;letter-spacing:.1em;padding:12px 4px;min-height:44px;width:fit-content}
+#intro-extras>summary:focus-visible{outline:2px solid #244e7b;outline-offset:3px}
+#intro-extras .chapter-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+#intro-extras .snow-shortcut{margin:0!important;text-align:left;min-height:42px}
+#intro .footnote{margin:14px 0 0}
+#opening-guide{position:absolute;z-index:3;right:38px;top:88px;max-width:330px;margin:0;padding:7px 12px;border-radius:20px;background:#eff5f2b3;color:#426176;font-size:11px;line-height:1.7;letter-spacing:.04em;pointer-events:none}
+#stage[data-science-open] #opening-guide{display:none}
+/* Keep the landscape continuous: the scrollable entrance must not crop a glow into a rectangle. */
+#intro::before{display:none}
+
+/* Desktop coda: scenery first, then title, then invitation. */
+#stage[data-coda] .wordmark,#stage[data-coda] #chapter,#stage[data-coda] #location{opacity:calc(1 - var(--coda-quiet,0))}
+#stage[data-coda="title"] .wordmark,#stage[data-coda="poem"] .wordmark,#stage[data-coda="actions"] .wordmark{visibility:hidden}
+#stage[data-coda="title"] #chapter,#stage[data-coda="poem"] #chapter,#stage[data-coda="actions"] #chapter,
+#stage[data-coda="title"] #location,#stage[data-coda="poem"] #location,#stage[data-coda="actions"] #location{visibility:hidden}
+#ending{top:24%;width:min(46vw,540px);max-width:none;pointer-events:none}
+#ending:before{opacity:var(--heading-alpha,0);inset:-60px -60px -40px;background:radial-gradient(ellipse,rgba(241,246,238,.83),rgba(241,246,238,0) 73%)}
+#ending-heading{opacity:var(--heading-alpha,0)}
+#ending-heading .eyebrow{margin-bottom:18px}
+#ending h2{font-size:clamp(34px,3.8vw,60px);letter-spacing:.07em;white-space:nowrap;margin-bottom:22px}
+#ending-message{opacity:var(--poem-alpha,0)}
+#ending .ending-poem{font-size:clamp(16px,1.5vw,21px);line-height:1.9;letter-spacing:.1em;margin:0 0 14px}
+#ending .local-memories{font-size:11px;letter-spacing:.22em;margin:0}
+#ending-actions{display:flex;align-items:center;gap:24px;pointer-events:auto;margin-top:25px;animation:coda-in .8s ease-out both}
+#ending #science-ending{display:inline-block;margin:0;padding:12px 0;font-size:12px;background:transparent}
+@keyframes coda-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#ending-actions{animation:none}}
+@media(max-height:680px){#ending{top:20%}#ending-actions{margin-top:17px}#ending h2{margin-bottom:15px}}
+
+header {justify-content:flex-end}
+#toolbar #settings-toggle {display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;font:26px/1 system-ui;color:#294a62;background:#f1f5eedd}
+#stage[data-playing="true"] #chapter {display:block;left:38px;top:31px;margin:0;font:500 19px/1.8 "Songti SC",serif;letter-spacing:.13em;text-shadow:0 1px 3px #fff,0 0 12px #eef5ec}
+#settings-dialog {position:fixed;inset:26px 32px auto auto;margin:0;padding:24px;width:310px;max-height:86vh;overflow:auto;background:#f4f6ef;color:#213e53;border:1px solid #fff9;border-radius:18px;box-shadow:0 12px 50px #1e344637}
+#settings-dialog::backdrop {background:#19324732}
+.settings-head,.settings-extra {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.settings-head h2 {font-size:23px;margin:0}
+.settings-head button {border-radius:50%;font-size:23px;background:none;width:40px;height:40px}
+.settings-grid {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0}
+.settings-grid button {background:#e6ece6;padding:12px 6px;border-radius:8px;font-size:13px;min-height:44px}
+#settings-dialog .settings-extra {font-size:12px}
+#settings-dialog .settings-extra button {font-size:12px}
+#intro {top:31%}
+#intro .intro-copy {margin:0 0 27px;line-height:1.8}
+#asset-loading[aria-busy=true] {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Let the mountains arrive before the invitation. Slow-load status remains accessible. */
+#intro #title{opacity:var(--title-in,0)}
+#intro .intro-copy{opacity:var(--subtitle-in,0)}
+#intro.shortcut{--title-in:1;--subtitle-in:1}
+#intro #asset-loading{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+#meet-dot{position:absolute;z-index:5;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:transparent;transform:translate(-50%,-50%);animation:meet-in .44s ease-out both}
+#meet-dot i{width:16px;height:16px;border:2px solid #fff;border-radius:100%;background:#477896;box-shadow:0 1px 4px #193e5680}
+#meet-dot span{position:absolute;bottom:43px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;background:#f1f5eaf2;color:#26495c;border-radius:16px;font-size:14px;animation:meet-label 2.8s linear both;pointer-events:none}
+/* In these two short shots the name recedes before the camera moves on. */
+#meet-dot:is([data-character="water"],[data-character="horse"]) span{animation-duration:1.65s}
+@keyframes meet-in{from{opacity:0}to{opacity:1}}
+@keyframes meet-label{0%{opacity:0}12%,74%{opacity:1}100%{opacity:0}}
+#meet-card{inset:0;margin:auto;width:min(370px,75vw);padding:32px;border:1px solid #f3f5e5;border-radius:14px;background:#f4f5eafa;color:#274657;box-shadow:0 14px 80px #1b3c5255}
+#meet-card::backdrop{background:#19384a52}
+#meet-card h2{font-size:28px;margin:0 0 12px}
+#meet-card p{line-height:1.9;margin:0 0 20px}
+#meet-card #meet-note{color:#425f70;font-size:14px}
+#meet-sources{margin:-5px 0 18px;font-size:13px;color:#425f70}
+#meet-sources summary{width:max-content;cursor:pointer;padding:4px 0}
+#meet-links{display:grid;gap:6px;padding:6px 0 2px}
+#meet-links a{color:#315c74;text-underline-offset:3px}
+#meet-card .primary{padding:10px 22px}

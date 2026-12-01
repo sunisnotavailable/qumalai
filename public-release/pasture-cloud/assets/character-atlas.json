@@ -1,0 +1,28 @@
+{
+  "generator": "built-in image_gen",
+  "styleReference": "output/design-review-20261101-v2/images/01-five-ip.png",
+  "coordinateConvention": "source pixel x,y,width,height; images are unchanged generated originals",
+  "horse-rig.png": {
+    "size": [1448, 1086],
+    "alpha": {"mode":"RGBA","min":0,"max":255,"transparentFraction":0.615948},
+    "parts": {
+      "body": [45, 80, 655, 535],
+      "headForward": [780, 48, 310, 530],
+      "headBack": [1155, 70, 265, 510],
+      "mane": [60, 638, 615, 420],
+      "tail": [675, 668, 505, 395]
+    },
+    "notes": "Body faces right. Mane and tail flow left. Two alternate neck-head parts share the same base scale; overlap their painted bases inside the shoulder. Each part may be transformed separately at runtime."
+  },
+  "pasture-cast.png": {
+    "size": [1448, 1086],
+    "alpha": {"mode":"RGBA","min":0,"max":255,"transparentFraction":0.523236},
+    "parts": {
+      "yakBody": [30, 20, 797, 552],
+      "yakHead": [827, 10, 615, 612],
+      "sheep": [140, 575, 545, 505],
+      "xiaomaqu": [950, 635, 330, 435]
+    },
+    "notes": "Yak body and separate head face right/down-right. Sheep is a complete single sprite; use gentle body motion unless separately rigged. Xiaomaqu has two tiny eyes and ivory S-shaped river mark. Crops are runtime source rectangles, not edited assets."
+  }
+}

@@ -1,0 +1,10 @@
+Use case: stylized-concept. Asset type: transparent 2D animation puppet atlas for the original blue-white cloud horse from the reference character sheet. The reference images are style and identity references, not backgrounds to include.
+Create a landscape 2048x1536 RGBA atlas with exactly FIVE clearly separated parts, lots of empty transparent space between them. This is an animation rig sheet, not a poster. Preserve the gentle painterly animated-storybook style of the approved reference: broad matte gouache brush planes, simple warm tiny dark eyes, light blue and ivory volumes, blue flowing cloud-ribbon mane, no realistic fur or glass highlights.
+Layout in a disciplined 3-column by 2-row arrangement:
+Top left cell: the horse's BODY with all four LEGS in a gentle mid-step pose, side view facing RIGHT. Body includes shoulder but NO neck, NO head, NO mane and NO tail. Neck socket is a clean rounded overlappable blue shoulder plane, not a wound.
+Top middle cell: long curved NECK plus HEAD facing RIGHT, tiny gentle eye and blue ear, no mane. Neck bottom broad for overlap into body.
+Top right cell: the same long NECK and HEAD, but turned gently BACK toward the LEFT as if acknowledging a little companion. Same proportions and neck base as the forward head. No mane.
+Bottom left cell: one wide flowing detached MANE made of large painterly ivory-and-blue cloud ribbons, base on right and flowing left. This should attach behind either neck.
+Bottom middle cell: one long flowing detached TAIL made of large blue-and-ivory cloud ribbons, root on right and flowing left.
+Bottom right cell EMPTY.
+All parts must remain fully inside their own cells with margins and no overlap. No ground, no sky, no clouds outside the designated mane/tail, no shadow, no labels, no text, no borders. Use REAL alpha transparency everywhere outside the parts, not a checkerboard painted into the image. Edges should be clean antialiased while retaining hand-painted texture inside. No gore, no exposed anatomy, just clean modular animation pieces.

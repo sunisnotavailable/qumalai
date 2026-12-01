@@ -1,0 +1,15 @@
+{
+  "file": "snow-maiden.png",
+  "generator": "built-in image_gen",
+  "dimensions": [1536, 1024],
+  "mode": "RGBA",
+  "alphaMin": 0,
+  "alphaMax": 254,
+  "fullyTransparentFraction": 0.5281575521,
+  "visibleBoundsAlpha32XYWH": [46, 58, 1449, 923],
+  "palmCenterXY": [355, 389],
+  "palmReceivingPointXY": [355, 359],
+  "faceCenterXY": [650, 225],
+  "robeBaseAnchorXY": [760, 954],
+  "notes": "Whole painted kneeling figure faces left; palm extends left, hair/robe flow right. Anchor coordinates are visual estimates. Exterior RGB glow is masked by alpha zero; use normal source-over compositing, never ignore alpha. Character is an original project snow spirit, not a verified traditional deity."
+}
